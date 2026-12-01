@@ -279,7 +279,7 @@ def rack_vectors() -> dict:
     for name, seq, tool, target in (("soldering 250", 4, 0, 250), ("hot air 350", 200, 19, 350), ("off", 0, 5, 0)):
         can.append({"name": name, "id": rk.CAN_ID_SET_PREHEAT, "seq": seq, "tool": tool, "target": target,
                     "data": rk.encode_set_preheat_can(seq, tool, target).hex().upper()})
-    # The reply of the rack on CAN (0x261): one vector for each of the nine reasons, and frames that are not a reply.
+    # The reply of the rack on CAN (0x261): one vector for each of the ten reasons, and frames that are not a reply.
     can_replies = []
     for code, reason in enumerate(rk.REPLY_CODES):
         tool = 0xFF if reason == "unknown_command" else code
@@ -291,7 +291,7 @@ def rack_vectors() -> dict:
         {"name": "two bytes", "id": rk.CAN_ID_REPLY, "data": "0100"},
         {"name": "four bytes", "id": rk.CAN_ID_REPLY, "data": "01000000"},
         {"name": "empty", "id": rk.CAN_ID_REPLY, "data": ""},
-        {"name": "reason 9, the first that does not exist", "id": rk.CAN_ID_REPLY, "data": "010009"},
+        {"name": "reason 10, the first that does not exist", "id": rk.CAN_ID_REPLY, "data": "01000A"},
         {"name": "reason 255, which the rack never sends", "id": rk.CAN_ID_REPLY, "data": "0100FF"},
         {"name": "the order identifier, not the reply", "id": rk.CAN_ID_SET_PREHEAT, "data": "010000"},
         {"name": "the next identifier, which is free", "id": rk.CAN_ID_REPLY + 1, "data": "010000"},

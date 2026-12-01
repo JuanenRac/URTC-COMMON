@@ -10026,6 +10026,12 @@
         "name": "UNKNOWN_COMMAND",
         "kind": "refusal",
         "title": "The rack does not know the command"
+},
+      {
+        "value": 9,
+        "name": "PREHEAT_LIMIT",
+        "kind": "refusal",
+        "title": "The pre-heat was refused because the slot ran out its longest pre-heat or is cooling; send 0 or swap the tool"
       }
     ],
     "frames": [
@@ -10122,9 +10128,9 @@
               "width": 1,
               "range": [
                 0,
-                8
+                9
               ],
-              "title": "Reason code, see reply_reasons: 0 and 1 acknowledge, 2 to 8 refuse"
+              "title": "Reason code, see reply_reasons: 0 and 1 acknowledge, 2 to 9 refuse"
             }
           ],
           "examples": [
