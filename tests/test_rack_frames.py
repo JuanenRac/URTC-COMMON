@@ -118,7 +118,7 @@ def test_the_can_reply_is_the_payload_of_the_serial_reply(code):
 
 
 @pytest.mark.parametrize("can_id,data", [
-    (0x261, b""), (0x261, b"\x01\x00"), (0x261, b"\x01\x00\x00\x00"), (0x261, b"\x01\x00\x09"), (0x261, b"\x01\x00\xFF"),
+    (0x261, b""), (0x261, b"\x01\x00"), (0x261, b"\x01\x00\x00\x00"), (0x261, b"\x01\x00\x0A"), (0x261, b"\x01\x00\xFF"),
     (0x260, b"\x01\x00\x00"), (0x262, b"\x01\x00\x00"), (0x1A3, b"\x01\x00\x00"), (0x400, b"\x01\x00\x00"),
 ])
 def test_what_is_not_a_reply_is_refused(can_id, data):

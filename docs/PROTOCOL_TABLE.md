@@ -140,6 +140,7 @@ Reply payload: byte 0 the command answered, byte 1 the tool (255 = none), byte 2
 | 6 | NOT_HEATABLE | refusal | The tool has no heater and takes only 0 |
 | 7 | HELD_RATE | refusal | The command came too soon after the last one accepted for that tool |
 | 8 | UNKNOWN_COMMAND | refusal | The rack does not know the command |
+| 9 | PREHEAT_LIMIT | refusal | The pre-heat was refused because the slot ran out its longest pre-heat or is cooling; send 0 or swap the tool |
 
 ## Multinode extension
 
