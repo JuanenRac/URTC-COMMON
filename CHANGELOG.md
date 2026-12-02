@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The simulated rack never holds back the order that switches a heater off:** an order with the target 0 is applied at once even inside the minimum interval between commands and does not count against it (`off_bypasses_limit`, on by default; `False` counts a 0 like any other order). This is what the firmware of the rack does, so the software bench compares the same behaviour. Tested with the exemption on and off, a target right after a 0 and a repeated 0.
+
 - **Every section of the shared conformance vectors is shown to fail when broken, and the coverage floor goes from 77 to 91 percent:** each check is fed a wrong vector in every way it can refuse (a wrong value, a missing answer, an answer where none was expected, a frame that should have been refused) and must name it; the help-guide lookups and the environment flag of the update service are tested without the graphical toolkit, which the Linux runner does not have.
 - **The table of versions is current again:** `spec/versions.json` and the compatibility table take the current version of the updater, the smart rack and the vision tool.
 
