@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Every builder and parser of the protocol module is tested one by one:** a test goes through all the layouts of the specification and checks that the builder writes the identifier and the bytes of its layout and that the parser reads back what was written, so a wrong name or a swapped field in the generated functions cannot pass unseen.
+
 - **The table of versions is current again:** `spec/versions.json` and the compatibility table take the current version of the gateway and of the tester, and the shared code the gateway carries.
 
 - **A new reason in the reply of the rack, `PREHEAT_LIMIT` (9):** the answer of a pre-heat target that the longest-pre-heat limit of the slot refuses (it ran out its time, or is cooling) instead of an acknowledgement; the highest reason a reply may carry is now 9, in the specification, the generated C, TypeScript and Python, the table of identifiers, the shared vectors and the simulated rack. The simulated rack gives it only when `reject_on_preheat_limit` is set (off by default, so a rack that answers as before is unchanged). The texts for the tester and the web studio are in the catalogs in the eight languages. Tests added.
