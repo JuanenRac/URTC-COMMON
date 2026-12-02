@@ -1,0 +1,14 @@
+{
+  "_comment": "Timeline and sizes of the fault sweep of the stop following (simulation only). The silence of the master must be inside the limits of the head (40 to 500 ms).",
+  "step_ms": 5,
+  "duration_ms": 900,
+  "heartbeat_ms": 20,
+  "trip_at_ms": [0, 400],
+  "release_at_ms": [50, 480],
+  "silent_from_ms": 700,
+  "busoff_at_ms": 305,
+  "busoff_release_at_ms": 305,
+  "timeout_ms": 100,
+  "count": 60,
+  "seed": 1
+}
