@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The announcement of the silence of the master has its own identifier, 0x003 (`ANNOUNCE_CAN_ID`, `KIND_ANNOUNCE` in `urtc_common.estop_follow`):** apart from the stop on 0x001 and from the safety-zones frame on 0x002, so a master that announces its silence and a safety-zones service can share one bus. The frame is described in `docs/ESTOP_FOLLOW_TIMEOUT.md`; the firmware of a head does not listen to it yet.
 - **The table of versions is current again:** `spec/versions.json` and the compatibility table take the current version of the gateway and of the tester, and the shared code the gateway carries.
 
 - **A new reason in the reply of the rack, `PREHEAT_LIMIT` (9):** the answer of a pre-heat target that the longest-pre-heat limit of the slot refuses (it ran out its time, or is cooling) instead of an acknowledgement; the highest reason a reply may carry is now 9, in the specification, the generated C, TypeScript and Python, the table of identifiers, the shared vectors and the simulated rack. The simulated rack gives it only when `reject_on_preheat_limit` is set (off by default, so a rack that answers as before is unchanged). The texts for the tester and the web studio are in the catalogs in the eight languages. Tests added.

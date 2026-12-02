@@ -73,6 +73,14 @@ A host must ask the user before it writes the silence and never writes it while 
 `urtc_common.estop_follow` (`parse_features_write`, `query_form`, `encode_timeout_answer`); the vectors are in `conformance/estop_follow_vectors.json`
 (`feature_writes`, `feature_queries`, `timeout_answers`).
 
+## The frame of the announcement
+
+When a master announces its silence on the bus (HYDRA-UMC does it behind a switch that is off as shipped), the frame has its own standard identifier, **0x003**
+(`ANNOUNCE_CAN_ID`), apart from the stop on 0x001 and from the safety-zones frame on 0x002: eight bytes, kind `0x04` (`KIND_ANNOUNCE`), the origin (`0x00`, the brain),
+the silence in milliseconds (16 bits, little endian, 0 or 40 to 500), a sequence (16 bits, little endian) and the complement of the two silence bytes. A head that
+listens to it takes the lower of the announced value and its own (`effective_timeout`); a frame with another origin, a bad complement or a value outside the limits
+is ignored. The firmware of a head does not listen to it yet.
+
 ## Not done yet
 
 - A head does not shorten its own silence by itself from an announcement heard on the bus (see above); the logic (`set_master_timeout`, `EstopFollow_SetMasterTimeout`) is ready and tested.
