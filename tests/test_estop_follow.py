@@ -25,6 +25,12 @@ VECTORS = json.loads((ROOT / "conformance" / "estop_follow_vectors.json").read_t
 ENUMS = {entry["name"]: {v["name"]: v["value"] for v in entry["values"]} for entry in SPEC["enums"]}
 CONSTANTS = {c["name"]: c for c in SPEC["constants"]}
 
+def test_the_announcement_has_an_identifier_of_its_own():
+    assert (ef.ANNOUNCE_CAN_ID, ef.KIND_ANNOUNCE) == (0x003, 0x04)
+    assert ef.ANNOUNCE_CAN_ID not in (0x001, 0x002)
+    assert ef.KIND_ANNOUNCE not in (ef.KIND_TRIP, ef.KIND_RELEASE, ef.KIND_ALIVE)
+
+
 TRIP = ef.encode(ef.KIND_TRIP, 1, ef.SOURCE_BRAIN, 3, 10)
 ALIVE = lambda seq, epoch=3: ef.encode(ef.KIND_ALIVE, ef.ALIVE_OK, ef.SOURCE_BRAIN, epoch, seq)   # noqa: E731
 ALIVE_TRIPPED = lambda seq, epoch=3: ef.encode(ef.KIND_ALIVE, ef.ALIVE_TRIPPED, ef.SOURCE_BRAIN, epoch, seq)   # noqa: E731
