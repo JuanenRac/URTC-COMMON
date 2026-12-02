@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.3] - A separate identifier for the silence announcement, a new rack reason and every protocol builder tested
+
+- **The build watchdog asks again when GitHub answers a read with a server error:** a 502 on the list of queued runs failed the whole hourly run (and mailed a red check) although no build was stuck; a read of the API is now tried up to three more times, after 5, 15 and 45 seconds, before the watchdog reports that it could not check.
+
 - **The announcement of the silence of the master has its own identifier, 0x003 (`ANNOUNCE_CAN_ID`, `KIND_ANNOUNCE` in `urtc_common.estop_follow`):** apart from the stop on 0x001 and from the safety-zones frame on 0x002, so a master that announces its silence and a safety-zones service can share one bus. The frame is described in `docs/ESTOP_FOLLOW_TIMEOUT.md`; the firmware of a head does not listen to it yet.
 - **Every builder and parser of the protocol module is tested one by one:** a test goes through all the layouts of the specification and checks that the builder writes the identifier and the bytes of its layout and that the parser reads back what was written, so a wrong name or a swapped field in the generated functions cannot pass unseen.
 
