@@ -52,5 +52,5 @@ testpaths = ["tests"]
 pythonpath = ["src", "tools", "tests"]
 
 [tool.coverage.report]
-# measured 85 percent of the package; the floor is eight points below so a real drop fails the CI
-fail_under = 77
+# measured 92 percent of the package on the runner (the graphical windows are skipped there); the floor is one point below so a real drop fails the CI
+fail_under = 91
