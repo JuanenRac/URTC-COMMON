@@ -122,3 +122,17 @@ def test_the_refusal_of_the_longest_preheat_goes_on_can_and_a_zero_ends_it():
     assert refused.reason == "preheat_limit" and refused.can_frame == (0x261, bytes([1, 0, 9])) and rack.slots[0].target_c == 0
     assert rack.receive(rk.encode_set_preheat(8, 0, 0), 1200).reason == "applied" and 0 not in rack.expired
     assert rack.receive(rk.encode_set_preheat(9, 0, 250), 1300).reason == "applied" and rack.slots[0].target_c == 250
+
+
+def test_the_order_that_switches_a_heater_off_is_never_held_back():
+    rack = rk.SimulatedRack(min_interval_ms=100)
+    assert rack.receive(rk.encode_set_preheat(1, 0, 200), 1000).reason == "applied"
+    off = rack.receive(rk.encode_set_preheat(2, 0, 0), 1010)                                # inside the interval: a 0 is applied at once
+    assert off.reason == "applied"
+    assert rack.receive(rk.encode_set_preheat(3, 0, 210), 1020).reason == "held_rate"       # any other target is held back
+    assert rack.receive(rk.encode_set_preheat(3, 0, 210), 1100).reason == "applied"         # the 0 did not spend the interval: it counts from the 1000 order
+    assert rack.receive(rk.encode_set_preheat(4, 0, 0), 1101).reason == "applied"
+    assert rack.receive(rk.encode_set_preheat(4, 0, 0), 1102).reason == "repeat"             # a repeated 0 is still a repeat
+    plain = rk.SimulatedRack(min_interval_ms=100, off_bypasses_limit=False)
+    assert plain.receive(rk.encode_set_preheat(1, 0, 200), 1000).reason == "applied"
+    assert plain.receive(rk.encode_set_preheat(2, 0, 0), 1010).reason == "held_rate"        # with the exemption off a 0 counts like any other order
