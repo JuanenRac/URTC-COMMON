@@ -130,3 +130,39 @@ def test_a_status_query_of_a_live_head_gives_its_bytes_and_does_not_select_it():
     answer = host.command_status(5)
     assert answer is None or isinstance(answer, bytes)
     assert not host.is_confirmed(5)
+
+
+def test_a_selection_that_two_heads_keep_claiming_is_cleared_every_try_and_then_refused(monkeypatch):
+    bus, host, io = ready(4, 5)
+    sent = []
+    monkeypatch.setattr(host, "_send", lambda can_id, data: sent.append((can_id, bytes(data))))
+    monkeypatch.setattr(host.table, "selected", lambda now: None)
+    monkeypatch.setattr(host, "_several_selected", lambda: True)
+    with pytest.raises(mh.NodeNotReady) as why:
+        host.select(4)
+    assert "did not confirm" in why.value.reason
+    clear = p.encode_mn_select(p.MN_SELECT_DESELECT_ALL, 0, host._seq)
+    # once after each try (two heads claimed it) and once more when the tries are over
+    assert sum(1 for can_id, data in sent if can_id == clear[0] and data[0] == p.MN_SELECT_DESELECT_ALL) == host.attempts + 1
+    assert host.wanted is None
+
+
+def test_a_frame_that_is_not_one_of_the_several_head_protocol_is_ignored_when_read():
+    bus, host, io = ready(4)
+    known = dict(host.table.nodes)
+    seen = []
+    host.io = mh.HostIO(send=lambda can_id, data: seen.append(can_id), poll=lambda: [(0, MOTION, b"\x01")], now=io.now, advance=io.advance)
+    host.ingest()
+    assert seen == [] and host.table.nodes == known
+
+
+def test_the_status_query_passes_other_heads_frames_to_the_table_while_it_waits():
+    bus, host, io = ready(4)
+    sent = []
+    stranger = p.encode_mn_node_status(9, 0, 0, 1)
+    answer = p.encode_mn_node_resp(4, 0x110, b"\x07")
+    batches = iter([[], [(0, stranger[0], stranger[1]), (0, answer[0], answer[1])]])
+    host.io = mh.HostIO(send=lambda can_id, data: sent.append((can_id, bytes(data))), poll=lambda: next(batches, []), now=io.now, advance=io.advance)
+    assert host.command_status(4) == b"\x07"
+    discover = p.encode_mn_discover(p.MN_VERSION, host.slot_ms)
+    assert (discover[0], bytes(discover[1])) in sent   # a status from a head nobody announced asks everyone to announce
