@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Six more edges of the multi-head host and of the update window are tested:** two heads that keep claiming the selection are cleared after every try and the selection is then refused, a frame outside the multi-head protocol is ignored when read, the short status query hands other heads' frames to the table while it waits, a folder of versions that cannot be listed means no way back, a failed rollback is an error the window can show, and a download starts only from an offer and reports its progress.
+
 ## [0.3.4] - Seeded bus-fault and physical sensitivity sweeps, stricter conformance checks and a heater-off fix
 
 - **The simulated rack never holds back the order that switches a heater off:** an order with the target 0 is applied at once even inside the minimum interval between commands and does not count against it (`off_bypasses_limit`, on by default; `False` counts a 0 like any other order). This is what the firmware of the rack does, so the software bench compares the same behaviour. Tested with the exemption on and off, a target right after a 0 and a repeated 0.

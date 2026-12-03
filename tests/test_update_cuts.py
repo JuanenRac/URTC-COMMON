@@ -71,3 +71,44 @@ def test_a_damaged_current_version_file_is_no_version(tmp_path, raw):
 def test_a_damaged_history_keeps_its_readable_lines(tmp_path):
     (tmp_path / "history.jsonl").write_bytes(b'{"event": "check"}\n{"event": "inst\xf1\n[cut\n5\n{"event": "install"}\n')
     assert [entry["event"] for entry in su.read_history(tmp_path)] == ["check", "install"]
+
+
+def test_a_folder_of_versions_that_cannot_be_listed_means_no_way_back(tmp_path, monkeypatch):
+    controller = ctl.UpdateController(service(tmp_path, lambda url: Cut()), background=False)
+
+    def unreadable(root):
+        raise OSError("denied")
+
+    monkeypatch.setattr(su, "installed_versions", unreadable)
+    assert controller.snapshot()["can_roll_back"] is False
+
+
+def test_a_rollback_that_fails_is_an_error_the_window_can_show(tmp_path, monkeypatch):
+    seen = []
+    controller = ctl.UpdateController(service(tmp_path, lambda url: Cut()), on_change=seen.append, background=False)
+
+    def refuse():
+        raise su.UpdateError("no_previous_version", "there is nothing to go back to")
+
+    monkeypatch.setattr(controller.service, "rollback", refuse)
+    assert controller.roll_back() is False
+    shot = controller.snapshot()
+    assert (shot["state"], shot["error_code"], shot["error_text"]) == (ctl.ERROR, "no_previous_version", "there is nothing to go back to")
+    assert seen[-1]["state"] == ctl.ERROR
+
+
+def test_a_download_is_only_started_from_an_offer_and_reports_its_progress_to_the_window(tmp_path, monkeypatch):
+    seen = []
+    controller = ctl.UpdateController(service(tmp_path, lambda url: Cut()), on_change=seen.append, background=False)
+    assert controller.download() is False and controller.state == ctl.IDLE   # nothing was offered
+    controller._set(ctl.AVAILABLE, offer=offer())
+
+    def prepare(chosen, progress):
+        progress(1, 3)
+        raise su.UpdateError("hash_mismatch", "the package is not the one that was announced")
+
+    monkeypatch.setattr(controller.service, "prepare", prepare)
+    assert controller.download() is True
+    assert any(shot["state"] == ctl.DOWNLOADING and shot["progress"] == 33 for shot in seen)
+    shot = controller.snapshot()
+    assert (shot["state"], shot["error_code"]) == (ctl.ERROR, "hash_mismatch")
