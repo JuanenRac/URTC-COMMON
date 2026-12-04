@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Damaged files and odd typed values no longer end in an unhandled error:** a time too large in the cache of the firmware check, a deeply nested cache, release listing, update history or application description, a listing whose assets are not a list, a configuration file of the simulators that is not an object, a digit such as a superscript or a very long number in the node filter or in a number field, and an evidence record with a value of the wrong type or half of a Unicode pair (one such record stopped the whole list and its reports). Tests added.
+
 - **Six more edges of the multi-head host and of the update window are tested:** two heads that keep claiming the selection are cleared after every try and the selection is then refused, a frame outside the multi-head protocol is ignored when read, the short status query hands other heads' frames to the table while it waits, a folder of versions that cannot be listed means no way back, a failed rollback is an error the window can show, and a download starts only from an offer and reports its progress.
 
 ## [0.3.4] - Seeded bus-fault and physical sensitivity sweeps, stricter conformance checks and a heater-off fix

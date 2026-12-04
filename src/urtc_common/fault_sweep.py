@@ -55,7 +55,9 @@ def load_config(path: Path | None = None, **overrides: Any) -> dict[str, Any]:
     config = dict(_DEFAULTS)
     try:
         loaded = json.loads(Path(path or CONFIG_PATH).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
+        loaded = {}
+    if not isinstance(loaded, dict):    # a file that holds something else is read like one that cannot be read
         loaded = {}
     config.update({k: v for k, v in loaded.items() if k in _DEFAULTS})
     config.update({k: v for k, v in overrides.items() if k in _DEFAULTS and v is not None})
