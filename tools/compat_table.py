@@ -15,11 +15,16 @@ speaks and which copy of this repository's shared code it carries. The table tha
     python tools/compat_table.py --check        # fail when the file is out of date, or the protocol version differs from the spec
     python tools/compat_table.py --check --siblings   # also fail when spec/versions.json or a copy of the table lags behind the repositories next to this one
     python tools/compat_table.py --markdown     # print the table (for a release body)
+    python tools/compat_table.py --set REPO=X.Y.Z    # write the row of one project before its version is raised
+
+Raising a version: write its row first (--set), copy the table into the repository (tools/vendor_copy.py), then raise the version.
+tools/changelog_section.py --compat refuses the notes of a release whose row names another version.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -69,6 +74,20 @@ def refresh(base: Path) -> dict:
             entry["common"] = carried
         projects.append(entry)
     return {"format": 1, "protocol_version": protocol, "projects": projects}
+
+
+def set_version(doc: dict, assignment: str) -> dict:
+    """The document with the version of one listed project replaced (`REPO=X.Y.Z`); URTC-COMMON also carries its own copy."""
+    repo, _, version = assignment.partition("=")
+    if not re.fullmatch(r"\d+(\.\d+){2,3}", version):
+        raise ValueError(f"{assignment}: expected REPO=X.Y.Z")
+    for project in doc["projects"]:
+        if project["repo"] == repo:
+            project["version"] = version
+            if repo == "URTC-COMMON":
+                project["common"] = version
+            return doc
+    raise ValueError(f"{repo} is not listed in spec/versions.json")
 
 
 def render(doc: dict) -> str:
@@ -145,13 +164,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--siblings", action="store_true", help="with --check: compare with the repositories next to this one")
     parser.add_argument("--markdown", action="store_true")
+    parser.add_argument("--set", dest="rows", action="append", default=[], metavar="REPO=VERSION", help="write the row of a project before its version is raised")
     args = parser.parse_args(argv)
     if args.refresh:
         doc = refresh(ROOT.parent)
         VERSIONS.write_bytes((json.dumps(doc, indent=2) + "\n").encode("utf-8"))
         print("wrote spec/versions.json")
     doc = load()
-    if args.write or args.refresh:
+    if args.rows:
+        try:
+            for assignment in args.rows:
+                set_version(doc, assignment)
+        except ValueError as error:
+            print(f"COMPAT=FAIL {error}", file=sys.stderr)
+            return 1
+        VERSIONS.write_bytes((json.dumps(doc, indent=2) + "\n").encode("utf-8"))
+        print("wrote spec/versions.json")
+    if args.write or args.refresh or args.rows:
         OUT.write_bytes(render(doc).encode("utf-8"))
         DATA_OUT.write_bytes(render_data(doc).encode("utf-8"))
         print("wrote docs/COMPATIBILITY.md and generated/compat.json")

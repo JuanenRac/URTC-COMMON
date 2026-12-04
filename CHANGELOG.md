@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The notes of a release are refused when the compatibility table names another version:** `tools/changelog_section.py VERSION --compat` checks the row of the repository, so the row is written before the version is raised (`tools/compat_table.py --set REPO=X.Y.Z`; `bump_version.py` does it for this repository). Notes of earlier versions are printed as before.
+
 - **The announcement of the silence of the master travels on `0x002` (`ANNOUNCE_CAN_ID`), the identifier the tool heads listen on, and the safety-zones frame is on `0x004`:** the reference, its test and `docs/ESTOP_FOLLOW_TIMEOUT.md` still said `0x003` and `0x002`. Both features stay off as shipped; not run on a board.
 
 - **The command that starts the virtual board and the read errors of the history window are tested:** refused arguments, the build folder removed on stop or failure, a folder that cannot be read, and the fixed texts in two languages. Seven tests.
