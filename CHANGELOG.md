@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The command that starts the virtual board and the read errors of the history window are tested:** refused arguments, the build folder removed on stop or failure, a folder that cannot be read, and the fixed texts in two languages. Seven tests.
+
+- **A history file that cannot be written no longer turns a finished step into an error:** an installation that had already switched to the new release was reported as failed and left without its first-start mark, and a rollback that had been done raised. The line of history is lost and nothing more. Three tests.
+
 - **Damaged files and odd typed values no longer end in an unhandled error:** a time too large in the cache of the firmware check, a deeply nested cache, release listing, update history or application description, a listing whose assets are not a list, a configuration file of the simulators that is not an object, a digit such as a superscript or a very long number in the node filter or in a number field, and an evidence record with a value of the wrong type or half of a Unicode pair (one such record stopped the whole list and its reports). Tests added.
 
 - **Six more edges of the multi-head host and of the update window are tested:** two heads that keep claiming the selection are cleared after every try and the selection is then refused, a frame outside the multi-head protocol is ignored when read, the short status query hands other heads' frames to the table while it waits, a folder of versions that cannot be listed means no way back, a failed rollback is an error the window can show, and a download starts only from an offer and reports its progress.
