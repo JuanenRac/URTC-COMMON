@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The announcement of the silence of the master travels on `0x002` (`ANNOUNCE_CAN_ID`), the identifier the tool heads listen on, and the safety-zones frame is on `0x004`:** the reference, its test and `docs/ESTOP_FOLLOW_TIMEOUT.md` still said `0x003` and `0x002`. Both features stay off as shipped; not run on a board.
+
 - **The command that starts the virtual board and the read errors of the history window are tested:** refused arguments, the build folder removed on stop or failure, a folder that cannot be read, and the fixed texts in two languages. Seven tests.
 
 - **A history file that cannot be written no longer turns a finished step into an error:** an installation that had already switched to the new release was reported as failed and left without its first-start mark, and a rollback that had been done raised. The line of history is lost and nothing more. Three tests.
