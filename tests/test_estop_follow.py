@@ -26,8 +26,8 @@ ENUMS = {entry["name"]: {v["name"]: v["value"] for v in entry["values"]} for ent
 CONSTANTS = {c["name"]: c for c in SPEC["constants"]}
 
 def test_the_announcement_has_an_identifier_of_its_own():
-    assert (ef.ANNOUNCE_CAN_ID, ef.KIND_ANNOUNCE) == (0x003, 0x04)
-    assert ef.ANNOUNCE_CAN_ID not in (0x001, 0x002)
+    assert (ef.ANNOUNCE_CAN_ID, ef.KIND_ANNOUNCE) == (0x002, 0x04)
+    assert ef.ANNOUNCE_CAN_ID not in (0x001, 0x004)
     assert ef.KIND_ANNOUNCE not in (ef.KIND_TRIP, ef.KIND_RELEASE, ef.KIND_ALIVE)
 
 
