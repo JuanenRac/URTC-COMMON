@@ -11,6 +11,9 @@
 # MAJOR is never touched by this script - deliberate manual-only decision,
 # same convention across the ecosystem.
 #
+# The row of this repository in the compatibility table is written first, so
+# the notes of the release never name the previous version.
+#
 # Called from build.bat/build.sh right before the environment is prepared,
 # so every real build carries a version 1 higher than the last real build.
 # Also runs standalone (`python bump_version.py`) - stdlib only, no deps.
@@ -18,6 +21,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -39,6 +43,13 @@ def bump(major: int, minor: int, patch: int) -> tuple[int, int, int]:
     return major, minor, patch
 
 
+def write_own_row(version: str) -> None:
+    """Before the version changes: the row of this repository in the compatibility table takes the new version."""
+    tool = ROOT / "tools" / "compat_table.py"
+    if tool.is_file():
+        subprocess.run([sys.executable, str(tool), "--set", f"URTC-COMMON={version}"], cwd=ROOT, check=True)
+
+
 def main() -> int:
     if not PYPROJECT_FILE.is_file():
         print(f"ERROR: {PYPROJECT_FILE} does not exist.", file=sys.stderr)
@@ -54,6 +65,8 @@ def main() -> int:
     new = bump(*old)
     old_str = ".".join(str(part) for part in old)
     new_str = ".".join(str(part) for part in new)
+
+    write_own_row(new_str)
 
     new_text = text[: match.start()] + f'version = "{new_str}"' + text[match.end():]
     PYPROJECT_FILE.write_text(new_text, encoding="utf-8")
