@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The 10 A figure of the TMC5160A expansion is labelled as a design aim:** the tool profile of the crimping actuator and the hardware panel texts of the web studio, in eight languages, no longer read as a measured rating. No board for it has been measured.
+
 ## [0.3.5] - Release notes tied to the compatibility row, tolerant file reading and the announcement identifier
 
 - **The notes of a release are refused when the compatibility table names another version:** `tools/changelog_section.py VERSION --compat` checks the row of the repository, so the row is written before the version is raised (`tools/compat_table.py --set REPO=X.Y.Z`; `bump_version.py` does it for this repository). Notes of earlier versions are printed as before.

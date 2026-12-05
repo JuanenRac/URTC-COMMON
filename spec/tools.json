@@ -1821,7 +1821,7 @@
       "short_name": "Crimping Actuator",
       "kind": "motion",
       "category": "Expansion (v0.1)",
-      "description": "High-torque crimping actuator driven via expansion TMC5160A 10A stepper driver for automated wiring harness assembly.",
+      "description": "High-torque crimping actuator driven via expansion TMC5160A stepper driver (10 A design aim) for automated wiring harness assembly.",
       "hero_metric": {
         "label": "CRIMP CYCLE",
         "unit": "mm"
@@ -1832,11 +1832,11 @@
         "max": 8
       },
       "pins_used": [
-        "Expansion SPI (TMC5160A 10A Driver)",
+        "Expansion SPI (TMC5160A Driver, 10 A design aim)",
         "Expansion DIAG0 (StallGuard)"
       ],
       "features": [
-        "TMC5160 10A High Current Mode",
+        "TMC5160 High Current Mode (10 A design aim)",
         "StallGuard Force Peak",
         "Strip Length Control"
       ],
