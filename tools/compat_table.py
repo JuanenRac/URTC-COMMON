@@ -41,20 +41,43 @@ REPOS = (
 )
 
 
+# A repository carries several copies of the shared code, each with its own lock file, and they are refreshed one at a time. The one that answers "which shared
+# code does this project run" is the copy of the code that speaks the protocol; texts, dialogs, test vectors and tools do not say it.
+CODE_LOCKS = {
+    "URTC": "src/common", "URTC-FLASHER": "urtc_can", "URTC-GATEWAY": "src/urtc_gateway", "URTC-TESTER": "urtc_can", "URTC-WEB-STUDIO": "src/lib/generated",
+    "URTC-UPDATER": "src/urtc_updater/urtc_pkg", "URTC-SMART-RACK": "src", "URTC-VISION-TOOL": "src",
+}
+
+
 def load() -> dict:
     return json.loads(VERSIONS.read_text(encoding="utf-8"))
 
 
-def common_version_of(repo_dir: Path) -> str | None:
-    """The version of URTC-COMMON a repository carries, from its lock file (the first one found)."""
-    for lock in sorted(repo_dir.rglob("urtc_common.lock.json")):
-        if any(part in {"node_modules", ".venv", "build", "dist"} for part in lock.parts):
+def _lock_version(lock: Path) -> str | None:
+    try:
+        return json.loads(lock.read_text(encoding="utf-8")).get("urtc_common_version")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def _order(version: str) -> tuple:
+    return tuple(int(part) if part.isdecimal() else 0 for part in version.split("."))
+
+
+def common_version_of(repo_dir: Path, repo: str | None = None) -> str | None:
+    """The version of URTC-COMMON a repository runs: the one of the lock of its protocol code (CODE_LOCKS). A repository that is not listed there, or that does
+    not have that lock, gets the oldest of the copies it carries: never a newer version than something in it really is."""
+    named = CODE_LOCKS.get(repo or repo_dir.name)
+    if named and (repo_dir / named / "urtc_common.lock.json").is_file():
+        return _lock_version(repo_dir / named / "urtc_common.lock.json")
+    found = []
+    for lock in repo_dir.rglob("urtc_common.lock.json"):
+        if any(part in {"node_modules", ".venv", "build", "dist"} for part in lock.relative_to(repo_dir).parts):
             continue
-        try:
-            return json.loads(lock.read_text(encoding="utf-8")).get("urtc_common_version")
-        except (OSError, ValueError):
-            return None
-    return None
+        version = _lock_version(lock)
+        if version:
+            found.append(version)
+    return min(found, key=_order) if found else None
 
 
 def refresh(base: Path) -> dict:
@@ -69,7 +92,7 @@ def refresh(base: Path) -> dict:
         comps = data.get("components") or []
         if comps:
             entry["components"] = [{"name": c["name"], "version": c["version"]} for c in comps]
-        carried = data["version"] if repo == "URTC-COMMON" else common_version_of(base / repo)
+        carried = data["version"] if repo == "URTC-COMMON" else common_version_of(base / repo, repo)
         if carried:
             entry["common"] = carried
         projects.append(entry)
@@ -99,7 +122,8 @@ def render(doc: dict) -> str:
         if p.get("components"):
             version += " (" + ", ".join(f"{c['name'].replace('URTC_', '').replace('_', ' ').lower()} {c['version']}" for c in p["components"]) + ")"
         lines.append(f"| {p['title']} (`{p['repo']}`) | {p['kind']} | {version} | {p.get('common', '-')} |")
-    lines += ["", "Every project listed speaks the protocol version above; \"Shared code\" is the version of URTC-COMMON the project carries a checked copy of.", ""]
+    lines += ["", "Every project listed speaks the protocol version above; \"Shared code\" is the version of URTC-COMMON that the protocol code of the project is a checked copy of "
+              "(its other copies, such as texts and dialogs, are refreshed on their own).", ""]
     return "\n".join(lines)
 
 

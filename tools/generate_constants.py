@@ -12,6 +12,7 @@ payload is written down. This tool turns it into:
 * ``generated/urtc_can_ids.h``       C: identifiers, length rules, offsets, enums, magic payloads
 * ``generated/urtcCanIds.ts``        TypeScript: the same, plus pure encode_/decode_ functions
 * ``src/urtc_common/protocol.py``    Python: the same, plus pure encode_/decode_ functions (stdlib only)
+* ``generated/dangerousIds.ts``      TypeScript: which identifiers a host must confirm or must never send (the rule of src/urtc_common/dangerous_ids.py)
 * ``docs/PROTOCOL_TABLE.md``         the table of every identifier and who implements it
 
 None of them is edited by hand. ``--check`` writes nothing and fails when a file differs
@@ -24,6 +25,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import pprint
 import sys
@@ -1204,6 +1206,50 @@ def render_table(spec: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
+# the identifiers a host confirms or never sends
+# ---------------------------------------------------------------------------
+def _dangerous_rule():
+    """The module src/urtc_common/dangerous_ids.py, loaded by path: the same rule the gateway and the test plans run, not a copy of it."""
+    found = importlib.util.spec_from_file_location("urtc_dangerous_ids", ROOT / "src" / "urtc_common" / "dangerous_ids.py")
+    module = importlib.util.module_from_spec(found)
+    found.loader.exec_module(module)
+    return module
+
+
+def dangerous_id_lists(spec: dict) -> dict[str, list[int]]:
+    """"board_only": only the board sends them. "bootloader" and "memory": the dangerous ones a host may send, by what they touch."""
+    rule = _dangerous_rule()
+    table = message_table(spec)
+    lists: dict[str, list[int]] = {"board_only": [], "bootloader": [], "memory": []}
+    for can_id, info in sorted(table.items()):
+        if info["direction"] == "board_to_host":
+            lists["board_only"].append(can_id)
+        elif rule.dangerous_reason(can_id, table):
+            lists["bootloader" if info["group"] in rule.LOCKED_GROUPS else "memory"].append(can_id)
+    return lists
+
+
+def render_dangerous_ts(spec: dict) -> str:
+    lists = dangerous_id_lists(spec)
+    lines = ["// =============================================================================",
+             "// URTC: the identifiers a host confirms before it sends them, or never sends.",
+             f"// {BANNER}"]
+    lines += [f"// {part}" for part in HEADER_LICENSE.splitlines()]
+    lines += ["// =============================================================================", ""]
+    for name, key, about in (
+        ("BOARD_TO_HOST_ONLY_IDS", "board_only", "Only the board transmits these: one sent by a host collides with the board and feeds false data to every listener."),
+        ("BOOTLOADER_CONTROL_IDS", "bootloader", "They put a board in its bootloader or take part in an update."),
+        ("PERSISTENT_WRITE_IDS", "memory", "They erase, reset or rewrite something that is kept after a restart."),
+    ):
+        lines.append(f"/** {about} */")
+        lines.append(f"export const {name}: ReadonlySet<number> = new Set([")
+        values = [hex_id(v) for v in lists[key]]
+        lines += ["  " + ", ".join(values[i:i + 10]) + "," for i in range(0, len(values), 10)]
+        lines += ["]);", ""]
+    return "\n".join(lines).rstrip("\n") + "\n"
+
+
+# ---------------------------------------------------------------------------
 def label(path: Path) -> str:
     try:
         return path.relative_to(ROOT).as_posix()
@@ -1215,6 +1261,7 @@ def outputs(spec: dict) -> dict[Path, str]:
     return {
         ROOT / "generated" / "urtc_can_ids.h": render_c(spec),
         ROOT / "generated" / "urtcCanIds.ts": render_typescript(spec),
+        ROOT / "generated" / "dangerousIds.ts": render_dangerous_ts(spec),
         ROOT / "src" / "urtc_common" / "protocol.py": render_python(spec),
         ROOT / "docs" / "PROTOCOL_TABLE.md": render_table(spec),
     }

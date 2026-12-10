@@ -77,7 +77,7 @@ def test_the_image_pattern_matches_the_images_of_the_other_programs(sibling):
         if item.suffix == ".bin" or item.name in {".gitkeep", "firmware_manifest.json", "firmware_manifest.json.sig"}:
             continue
         stem = next((image.name for image in images if item.name.startswith(image.name)), None)
-        assert stem is not None and item.name[len(stem):] in {".sha256", ".manifest.json", ".sig", ".imgsig", ".sha256.sig", ".manifest.json.sig"}, item.name
+        assert stem is not None and item.name[len(stem):] in {".sha256", ".manifest.json", ".sig", ".imgsig", ".imgsig.sig", ".sha256.sig", ".manifest.json.sig"}, item.name
 
 
 def test_the_record_of_the_image_signature_travels_with_the_image():

@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The "Shared code" column of the compatibility table names the copy of the protocol code:** it took the lock file that sorted first (texts or dialogs), so some projects showed an older or newer version than the code they run. `tools/compat_table.py` now reads the lock of the protocol code of each project (`CODE_LOCKS`), and the oldest copy for a project that is not listed.
+
+- **The nightly comparison fails when it cannot compare:** a repository that cannot be fetched stops the run instead of leaving its checks skipped, and every copy of the shared code in the other repositories is checked (`tools/vendor_copy_all.py`).
+
+- **The identifiers a host confirms or never sends are generated for TypeScript:** `generated/dangerousIds.ts`, from the specification and the same rule the gateway runs (set `dangerous_ts` of `tools/vendor_copy.py`).
+
 ## [0.3.5] - Release notes tied to the compatibility row, tolerant file reading and the announcement identifier
 
 - **The notes of a release are refused when the compatibility table names another version:** `tools/changelog_section.py VERSION --compat` checks the row of the repository, so the row is written before the version is raised (`tools/compat_table.py --set REPO=X.Y.Z`; `bump_version.py` does it for this repository). Notes of earlier versions are printed as before.
