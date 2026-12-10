@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.6] - Signed downgrade order, thermal chunk check and a stricter comparison of the copies
+
 - **Web texts for the signed downgrade order:** the web studio's catalog has the messages of the order, in the eight languages, and its note about the downgrade says that a current bootloader needs it.
 
 - **The compatibility table is current:** the shared code of the firmware and of the gateway is the present one.
