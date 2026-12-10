@@ -48,7 +48,7 @@ STRUCT = {"u8": ">B", "u16": ">H", "u32": ">I", "i16": ">h", "i32": ">i"}
 
 def layout_key(message: dict, layout: dict) -> str:
     base = message["name"].lower()
-    if len(message["layouts"]) == 1:
+    if len(message["layouts"]) == 1 or layout.get("primary"):
         return base
     return f"{base}_{layout['role']}" + (f"_{layout['variant']}" if layout.get("variant") else "")
 

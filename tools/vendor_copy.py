@@ -97,6 +97,8 @@ SETS = {
     "bootloader_auth": ["src/urtc_common/ed25519.py", "src/urtc_common/image_auth.py", "src/urtc_common/bl_select.py",
                         "src/urtc_common/bl_serial.py", "conformance/ed25519_vectors.json", "conformance/signed_image_vectors.json", "conformance/bootloader_select_vectors.json",
                         "conformance/bl_serial_vectors.json"],
+    "firmware_downgrade_order": ["firmware_base/urtc_downgrade_order.h"],
+    "downgrade_order": ["src/urtc_common/downgrade_order.py"],
     "firmware_key_rotation": ["firmware_base/urtc_key_rotation.h"],
     "key_rotation_c": ["generated/key_rotation_vectors.h"],
     "key_rotation_test": ["tests/c/test_key_rotation.c"],

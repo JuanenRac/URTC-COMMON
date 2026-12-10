@@ -17,6 +17,7 @@ import re
 from pathlib import Path
 
 
+from urtc_common import downgrade_order
 from sources import c_defines, python_bytes, python_dict, python_ints, python_dict_keys, text, ts_array, ts_ints
 
 FLASHER_CONFIG = "URTC-FLASHER/flasher_config.py"
@@ -115,9 +116,11 @@ def test_magic_payloads_in_the_hosts_and_the_firmware_equal_the_specification(sp
     assert ts_array(sibling(WEB_FLASHER), "AUTHORIZE_DOWNGRADE_MAGIC") == list(magic["authorize_downgrade"])
     assert ts_array(sibling(WEB_FLASHER), "ENTER_BOOTLOADER_MAGIC") == list(magic["enter_bootloader"])
     protocol = text(sibling(FLASHER_PROTOCOL))
-    for name, pattern in (("enter_bootloader", r"CAN_ID_ENTER_BOOTLOADER,\s*bytes\(\[([^\]]*)\]"), ("authorize_downgrade", r"CAN_ID_AUTHORIZE_DOWNGRADE,\s*bytes\(\[([^\]]*)\]")):
-        literals = [bytes(int(x, 16) for x in found.split(",")) for found in re.findall(pattern, protocol)]
-        assert literals and all(literal == magic[name] for literal in literals), name
+    literals = [bytes(int(x, 16) for x in found.split(",")) for found in re.findall(r"CAN_ID_ENTER_BOOTLOADER,\s*bytes\(\[([^\]]*)\]", protocol)]
+    assert literals and all(literal == magic["enter_bootloader"] for literal in literals)
+    # the flasher sends the fixed bytes of a downgrade only to a bootloader that predates the signed order, from the shared module
+    assert downgrade_order.MAGIC == magic["authorize_downgrade"]
+    assert "CAN_ID_AUTHORIZE_DOWNGRADE, downgrade_order.MAGIC" in protocol
     slave = re.findall(r"CAN_ID_SLAVE_ENTER_BOOTLOADER,\s*bytes\(\[([^\]]*)\]", protocol)
     assert slave and all(bytes(int(x, 16) for x in found.split(",")) == magic["enter_bootloader"] for found in slave)
 
@@ -125,6 +128,9 @@ def test_magic_payloads_in_the_hosts_and_the_firmware_equal_the_specification(sp
 def test_the_firmware_compares_against_the_same_four_bytes(spec, sibling):
     source = firmware_source(sibling) + text(sibling("URTC/src/F303-master/boot/bootloader_protocol.c"))
     for magic in spec["magic_payloads"]:
+        if magic["name"] == "authorize_downgrade":
+            assert "urtc_downgrade_order_allows(" in source   # the bootloader takes a signed order now; the fixed bytes are for the earlier ones
+            continue
         data = bytes.fromhex(magic["data"])
         comparison = " && ".join(f"[A-Za-z]+\\[{i}\\] == 0x{b:02X}" for i, b in enumerate(data))
         assert re.search(comparison, source, re.I), magic["name"]

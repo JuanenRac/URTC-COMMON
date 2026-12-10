@@ -297,6 +297,7 @@
       "properties": {
         "role": {"enum": ["request", "response"]},
         "variant": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "primary": {"const": true},
         "dlc": {"$ref": "#/definitions/dlc"},
         "fields": {"type": "array", "items": {"$ref": "#/definitions/field"}},
         "frames": {"type": "integer", "minimum": 2, "maximum": 8},

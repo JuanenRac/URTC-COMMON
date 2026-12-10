@@ -90,8 +90,8 @@ Every identifier of `spec/can_protocol.json`, one row each. **Dir**: H>B host to
 | `0x251` | THERMAL_STATUS | both | any / 1 | 22 | `F . T W` |  |
 | `0x252` | THERMAL_RAW_CHUNK_REQ | H>B | 1 | 22 | `F . T W` |  |
 | `0x253` | THERMAL_RAW_CHUNK | B>H | 8 | 22 | `F . T W` |  |
-| `0x254` | THERMAL_CAL_CHUNK_REQ | H>B | 1 | 22 | `F . T W` |  |
-| `0x255` | THERMAL_CAL_CHUNK | B>H | 8 | 22 | `F . T W` |  |
+| `0x254` | THERMAL_CAL_CHUNK_REQ | H>B | 1 2 | 22 | `F . T W` |  |
+| `0x255` | THERMAL_CAL_CHUNK | B>H | 8 4 | 22 | `F . T W` |  |
 | `0x7E9` | VERSION_PATCH_RESPONSE | B>H | 3-8 | any | `F L T W` |  |
 | `0x7EA` | BOOTLOADER_SELECT | H>B | 6 6 1 2 1 | any | `. . . .` | no host implements it |
 | `0x7EB` | BOOTLOADER_SELECT_RESPONSE | B>H | 2 6 6 7 | any | `. . . .` | no host implements it |
@@ -112,7 +112,7 @@ Every identifier of `spec/can_protocol.json`, one row each. **Dir**: H>B host to
 | `0x7FA` | BOOTLOADER_VERSION_RESPONSE | B>H | 3 | any | `F L . W` |  |
 | `0x7FB` | QUERY_ERROR_COUNTERS | H>B | any | any | `F L . W` |  |
 | `0x7FC` | ERROR_COUNTERS_RESPONSE | B>H | 2 | any | `F L . W` |  |
-| `0x7FD` | AUTHORIZE_DOWNGRADE | H>B | 4 | any | `F L . W` | magic authorize_downgrade |
+| `0x7FD` | AUTHORIZE_DOWNGRADE | H>B | 4 8 | any | `F L . W` | magic authorize_downgrade |
 | `0x7FE` | READBACK | both | any / 4 (size) / 1-8 (data) | any | `F L . W` |  |
 | `0x7FF` | READBACK_PAGE_ACK | H>B | 4 | any | `F L . W` |  |
 

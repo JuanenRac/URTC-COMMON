@@ -54,9 +54,10 @@ def load_spec() -> dict:
 # shared helpers
 # ---------------------------------------------------------------------------
 def layout_key(message: dict, layout: dict) -> str:
-    """The name that identifies one layout: the message name, plus the role when there are several."""
+    """The name that identifies one layout: the message name, plus the role when there are several. The layout marked ``primary`` keeps the plain name it had
+    when it was the only one, so adding a second layout to a message renames nothing."""
     base = message["name"].lower()
-    if len(message["layouts"]) == 1:
+    if len(message["layouts"]) == 1 or layout.get("primary"):
         return base
     suffix = layout["role"] + (f"_{layout['variant']}" if layout.get("variant") else "")
     return f"{base}_{suffix}"

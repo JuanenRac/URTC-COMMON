@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The authorisation of a downgrade is a signed order:** `0x7FD` has a second form, eleven frames that carry the target serial (or 0 for any board), the key id and an Ed25519 signature over the hardware id and the SHA-256 of the image. New reference `urtc_common.downgrade_order` and `firmware_base/urtc_downgrade_order.h`; the flag `SIGNED_DOWNGRADE` of `0x7E9` says that a bootloader wants it. The four fixed bytes stay in the specification for the bootloaders that predate it.
+
+- **A thermal chunk can be checked:** `0x254` with a second byte asks for the index and the CRC-16 of a chunk, answered in four bytes on `0x255`. Firmware that predates it answers with the data frames, as to any request.
+
+- **A layout can be marked `primary` in the specification:** it keeps its plain generated name when a second layout is added to its message.
+
 - **The "Shared code" column of the compatibility table names the copy of the protocol code:** it took the lock file that sorted first (texts or dialogs), so some projects showed an older or newer version than the code they run. `tools/compat_table.py` now reads the lock of the protocol code of each project (`CODE_LOCKS`), and the oldest copy for a project that is not listed.
 
 - **The nightly comparison fails when it cannot compare:** a repository that cannot be fetched stops the run instead of leaving its checks skipped, and every copy of the shared code in the other repositories is checked (`tools/vendor_copy_all.py`).

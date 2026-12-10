@@ -831,6 +831,11 @@
           "value": 1,
           "name": "END_UPDATE_PATCH",
           "title": "This bootloader reads the patch from the minor field of the end-of-update frame"
+        },
+        {
+          "value": 2,
+          "name": "SIGNED_DOWNGRADE",
+          "title": "This bootloader allows an older version only with a signed order on 0x7FD"
         }
       ]
     },
@@ -7826,6 +7831,47 @@
               },
               "data": "00"
             }
+          ],
+          "primary": true
+        },
+        {
+          "role": "request",
+          "variant": "check",
+          "dlc": {
+            "exact": 2
+          },
+          "fields": [
+            {
+              "name": "chunk",
+              "type": "u8",
+              "range": [
+                0,
+                47
+              ],
+              "offset": 0,
+              "width": 1
+            },
+            {
+              "name": "check",
+              "type": "u8",
+              "range": [
+                1,
+                1
+              ],
+              "offset": 1,
+              "width": 1
+            }
+          ],
+          "note": "Asks for the index and CRC of a chunk instead of its data. A firmware that predates it ignores the second byte and sends the four data frames.",
+          "examples": [
+            {
+              "name": "check of chunk 5",
+              "fields": {
+                "chunk": 5,
+                "check": 1
+              },
+              "data": "0501"
+            }
           ]
         }
       ],
@@ -7879,6 +7925,54 @@
                 "data": "09F60A2809F60A28"
               },
               "data": "09F60A2809F60A28"
+            }
+          ],
+          "primary": true
+        },
+        {
+          "role": "response",
+          "variant": "check",
+          "dlc": {
+            "exact": 4
+          },
+          "fields": [
+            {
+              "name": "chunk",
+              "type": "u8",
+              "range": [
+                0,
+                47
+              ],
+              "offset": 0,
+              "width": 1
+            },
+            {
+              "name": "format",
+              "type": "u8",
+              "range": [
+                1,
+                1
+              ],
+              "offset": 1,
+              "width": 1
+            },
+            {
+              "name": "crc",
+              "type": "u16",
+              "offset": 2,
+              "width": 2
+            }
+          ],
+          "note": "Answer to a check request: CRC-16/CCITT-FALSE (polynomial 0x1021, start 0xFFFF) over the chunk index byte followed by the 32 data bytes of that chunk, big-endian.",
+          "examples": [
+            {
+              "name": "check of chunk 5",
+              "fields": {
+                "chunk": 5,
+                "format": 1,
+                "crc": 4660
+              },
+              "data": "05011234"
             }
           ]
         }
@@ -9350,11 +9444,52 @@
               },
               "data": "D09E12AD"
             }
+          ],
+          "primary": true,
+          "note": "Only a bootloader that does not announce the flag SIGNED_DOWNGRADE of 0x7E9 takes these four fixed bytes; a later one ignores them."
+        },
+        {
+          "role": "request",
+          "variant": "order_chunk",
+          "dlc": {
+            "exact": 8
+          },
+          "fields": [
+            {
+              "name": "index",
+              "type": "u8",
+              "range": [
+                0,
+                10
+              ],
+              "offset": 0,
+              "width": 1
+            },
+            {
+              "name": "part",
+              "type": "bytes",
+              "length": 7,
+              "offset": 1,
+              "width": 7
+            }
+          ],
+          "note": "Eleven frames carry the 76-byte signed order (target serial or 0, key id, Ed25519 signature); the last byte of the eleventh is zero. See urtc_downgrade_order.h.",
+          "examples": [
+            {
+              "name": "first frame, any board",
+              "fields": {
+                "index": 0,
+                "part": "00000000112233"
+              },
+              "data": "0000000000112233"
+            }
           ]
         }
       ],
       "notes": [
-        "One-shot: reset at every 0x7F1 and consumed by the anti-rollback check of the next 0x7F4. The image must still be validly signed.",
+        "A bootloader that announces SIGNED_DOWNGRADE takes only a signed order: 11 frames with an index, sent after 0x7F1 and before 0x7F4. The signature covers the hardware id, the SHA-256 of the image, the target serial (0: any board) and the key id, with a key the bootloader trusts.",
+        "An earlier bootloader takes the four fixed bytes and ignores the frames of the order, so a host that does not know which one answers may send both.",
+        "One-shot: reset at every 0x7F1 and consumed by the anti-rollback check of the next 0x7F4. The image must still be validly signed, and the signed rollback counter is never lowered.",
         "Answered only in a bootloader session that the application started by accepting 0x7F0, or when no valid application is installed (a recovery); in any other session the frame is ignored. A build option switches the restriction off."
       ],
       "implemented_by": {
