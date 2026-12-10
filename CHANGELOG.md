@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Web texts for the signed downgrade order:** the web studio's catalog has the messages of the order, in the eight languages, and its note about the downgrade says that a current bootloader needs it.
+
 - **The compatibility table is current:** the shared code of the firmware and of the gateway is the present one.
 
 - **The authorisation of a downgrade is a signed order:** `0x7FD` has a second form, eleven frames that carry the target serial (or 0 for any board), the key id and an Ed25519 signature over the hardware id and the SHA-256 of the image. New reference `urtc_common.downgrade_order` and `firmware_base/urtc_downgrade_order.h`; the flag `SIGNED_DOWNGRADE` of `0x7E9` says that a bootloader wants it. The four fixed bytes stay in the specification for the bootloaders that predate it.
