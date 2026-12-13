@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 ## [0.3.6] - Signed downgrade order, thermal chunk check and a stricter comparison of the copies
 
 - **Web texts for the signed downgrade order:** the web studio's catalog has the messages of the order, in the eight languages, and its note about the downgrade says that a current bootloader needs it.
