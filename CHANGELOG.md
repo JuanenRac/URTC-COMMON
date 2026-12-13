@@ -23,6 +23,7 @@ All notable changes to this project are documented here.
 - **The nightly comparison fails when it cannot compare:** a repository that cannot be fetched stops the run instead of leaving its checks skipped, and every copy of the shared code in the other repositories is checked (`tools/vendor_copy_all.py`).
 
 - **The identifiers a host confirms or never sends are generated for TypeScript:** `generated/dangerousIds.ts`, from the specification and the same rule the gateway runs (set `dangerous_ts` of `tools/vendor_copy.py`).
+- **The 10 A figure of the TMC5160A expansion is labelled as a design aim:** the tool profile of the crimping actuator and the hardware panel texts of the web studio, in eight languages, no longer read as a measured rating. No board for it has been measured.
 
 ## [0.3.5] - Release notes tied to the compatibility row, tolerant file reading and the announcement identifier
 
