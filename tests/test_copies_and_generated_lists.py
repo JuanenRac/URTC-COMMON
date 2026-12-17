@@ -48,6 +48,15 @@ def test_without_a_named_lock_the_oldest_copy_answers(tmp_path):
     assert compat_table.common_version_of(tmp_path / "URTC-EMPTY") is None
 
 
+def test_the_shared_tools_row_names_no_protocol_code(tmp_path):
+    shared = tmp_path / "URTC-DEVTOOLS"
+    shared.mkdir()
+    (shared / "urtc.project.json").write_text(json.dumps({"version": "0.1.1"}), encoding="utf-8")
+    _lock(shared / "tools", "0.1.9")
+    row = [p for p in compat_table.refresh(tmp_path)["projects"] if p["repo"] == "URTC-DEVTOOLS"]
+    assert row == [{"repo": "URTC-DEVTOOLS", "title": "Shared tools", "kind": "library", "version": "0.1.1"}]
+
+
 @pytest.mark.parametrize("repo", sorted(compat_table.CODE_LOCKS))
 def test_the_named_lock_exists_in_the_repository(repo):
     folder = ROOT.parent / repo

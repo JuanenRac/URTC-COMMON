@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The table of versions is current again, and lists the shared tools:** `spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json` take the present versions of the tool head firmware (with its main bootloader), the flasher, the tester and the web studio, and URTC-DEVTOOLS has a row of its own (it carries no protocol code, so its shared-code column is empty).
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 ## [0.3.6] - Signed downgrade order, thermal chunk check and a stricter comparison of the copies
