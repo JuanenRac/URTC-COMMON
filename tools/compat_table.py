@@ -37,7 +37,7 @@ BANNER = "GENERATED from spec/versions.json by tools/compat_table.py - do not ed
 REPOS = (
     ("URTC", "Tool head firmware", "firmware"), ("URTC-FLASHER", "Flasher", "program"), ("URTC-GATEWAY", "Gateway in front of the bus", "program"), ("URTC-TESTER", "Tester", "program"),
     ("URTC-WEB-STUDIO", "Web studio", "program"), ("URTC-UPDATER", "Updater", "program"), ("URTC-SMART-RACK", "Smart rack", "firmware"),
-    ("URTC-VISION-TOOL", "Vision tool", "firmware"), ("URTC-DOCS", "Documentation generator", "program"), ("URTC-COMMON", "Shared protocol and code", "library"),
+    ("URTC-VISION-TOOL", "Vision tool", "firmware"), ("URTC-DOCS", "Documentation generator", "program"), ("URTC-DEVTOOLS", "Shared tools", "library"), ("URTC-COMMON", "Shared protocol and code", "library"),
 )
 
 
@@ -47,6 +47,11 @@ CODE_LOCKS = {
     "URTC": "src/common", "URTC-FLASHER": "urtc_can", "URTC-GATEWAY": "src/urtc_gateway", "URTC-TESTER": "urtc_can", "URTC-WEB-STUDIO": "src/lib/generated",
     "URTC-UPDATER": "src/urtc_updater/urtc_pkg", "URTC-SMART-RACK": "src", "URTC-VISION-TOOL": "src",
 }
+
+
+# Repositories that carry no protocol code: the shared tools of the family keep older copies of other parts of URTC-COMMON for their own tests, which do not say
+# which shared code the project runs, so its row shows none.
+NO_PROTOCOL_CODE = {"URTC-DEVTOOLS"}
 
 
 def load() -> dict:
@@ -92,7 +97,7 @@ def refresh(base: Path) -> dict:
         comps = data.get("components") or []
         if comps:
             entry["components"] = [{"name": c["name"], "version": c["version"]} for c in comps]
-        carried = data["version"] if repo == "URTC-COMMON" else common_version_of(base / repo, repo)
+        carried = data["version"] if repo == "URTC-COMMON" else None if repo in NO_PROTOCOL_CODE else common_version_of(base / repo, repo)
         if carried:
             entry["common"] = carried
         projects.append(entry)
