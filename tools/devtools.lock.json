@@ -8,6 +8,7 @@
     "test.bat": "124b88726e0df4128d178238ba33701fe90b85e3b6f542713318dbbded24031e",
     "test.sh": "17ab28976baa5adac29b00dbbd03c4a8d54028d4d7dc1196456ca6bfba60806a",
     "tools/_doc_policy.py": "470bebdd2bc82d3bb75b8ae3aeb5aa3146603c436501141394b656ca0090502c",
+    "tools/_profile_paths.py": "08134a38441bf110fea2104e3ea3905bcd6f23affe00a48210993a9e78e4d158",
     "tools/_readme_parity.py": "612b6bedc3515b98b97e40ceb2cd436c9de4d28276727df5cee22cbe00e85501",
     "tools/_readme_svg.py": "7bb8388deb11c15dfbc202c8da1b808540853ec2c263260795d3cb2664d6f94d",
     "tools/_tracked_names.py": "96e61441c4f91125d4e8809be3a4f183c397f15a04c87bc354762f85c12ee63a",
