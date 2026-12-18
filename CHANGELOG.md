@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **An update installed while the program runs keeps its first-start protection:** the launcher judged the pending first start when the *old* release ended, so closing it normally dropped the protection of the new one, and ending it with an error rolled back a release that had never been started. It now judges only the release it ran, and a release rolled back before its first start no longer rolls back the working one as well.
+
 - **The table of versions names the next tool head firmware:** 0.5.6, with main firmware 0.5.6 and main bootloader 0.5.8 (`spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`).
 - **Every source file names its author and contact address:** the header of the source files, scripts and workflows carries `Copyright (C) 2026 JuanenRac (Electro Hobby 3D)` with the address (only that line changes; code of other makers, generated files and the copies of the shared code are left as they are), and `tools/ci_validate.py` runs the new `tools/_file_headers.py`, which fails when a file lacks it (`--fix` writes it). Tests in `tests/test_file_headers.py`.
 
