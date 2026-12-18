@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The table of versions names the next tool head firmware:** 0.5.6, with main firmware 0.5.6 and main bootloader 0.5.8 (`spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`).
+
 ## [0.3.7] - Profile path check, current table of versions and no scheduled workflows
 
 Highlights: the shared checks refuse a versioned file that names a home folder; the table of versions and the lock of the shared tools are current; the README states the collected number of tests; no workflow runs on a timer.
