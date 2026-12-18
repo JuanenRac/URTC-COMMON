@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.7] - Profile path check, current table of versions and no scheduled workflows
+
+Highlights: the shared checks refuse a versioned file that names a home folder; the table of versions and the lock of the shared tools are current; the README states the collected number of tests; no workflow runs on a timer.
+
 - **The README states the current number of tests:** the badge, the At a glance row and the Testing sentence of the eight README files say 3702, the number the suite collects.
 
 - **The lock of the shared development tools lists the profile path check:** the header of `tools/_profile_paths.py` names this repository, and `tools/devtools.lock.json` carries the line of the file, now one of the shared files, so the check of the shared tools finds an edited copy of it.
