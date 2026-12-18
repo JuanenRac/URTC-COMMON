@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 name: Test changed-paths
 
 # Tries the reusable workflow changed-paths.yml before any repository depends on it: the decision rules on

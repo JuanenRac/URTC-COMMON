@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 """The crash capture record: layout, checksum, refusals, readable causes, the read over six frames and the identifiers of the specification."""
 import json
 import zlib

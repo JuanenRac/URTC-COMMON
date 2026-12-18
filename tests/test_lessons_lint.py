@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 """Light tests of lessons_lint.py: toy repositories in temporary folders. Every rule has a positive case, a clean case and its documented false positive."""
 import contextlib
 import io
