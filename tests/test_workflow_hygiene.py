@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 """Light tests of workflow_hygiene.py: example workflows in temporary folders, nothing real."""
 import contextlib
 import io

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 """Free configuration of a head (ID jumpers 0x1F): the model of the rack against the shared vectors, and the rules of the contract."""
 from __future__ import annotations
 

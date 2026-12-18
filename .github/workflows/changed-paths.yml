@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 name: Changed paths (reusable)
 
 # Tells a caller whether a change touches the paths that make an expensive job worth running, so that a

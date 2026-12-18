@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - **The table of versions names the next tool head firmware:** 0.5.6, with main firmware 0.5.6 and main bootloader 0.5.8 (`spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`).
+- **Every source file names its author and contact address:** the header of the source files, scripts and workflows carries `Copyright (C) 2026 JuanenRac (Electro Hobby 3D)` with the address (only that line changes; code of other makers, generated files and the copies of the shared code are left as they are), and `tools/ci_validate.py` runs the new `tools/_file_headers.py`, which fails when a file lacks it (`--fix` writes it). Tests in `tests/test_file_headers.py`.
 
 ## [0.3.7] - Profile path check, current table of versions and no scheduled workflows
 

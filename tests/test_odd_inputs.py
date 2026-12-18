@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 """Files and typed texts that are damaged on purpose: each one is answered, none ends the program with an unhandled error."""
 from __future__ import annotations
 

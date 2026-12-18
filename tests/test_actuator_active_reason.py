@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 """The reason byte 8 of 0x219: the master bridge refused the end of a slave update while an actuator was active."""
 
 from __future__ import annotations
