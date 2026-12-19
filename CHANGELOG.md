@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.8] - Update protection kept across a reinstall, author headers and current table of versions
+
 - **The table of versions is current again:** `spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json` are read again from the manifests of the repositories: the Gateway is at 0.1.5, the documentation generator at 0.2.3, and the Flasher, the Tester and the Updater carry shared code 0.3.7.
 
 - **The table of versions names the next Updater:** 0.3.9 (`spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`).
