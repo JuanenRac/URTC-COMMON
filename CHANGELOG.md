@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The table of versions names the next programs:** Tester 0.6.5, Web studio 0.5.9 and Flasher 0.6.6 (`spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`).
+
 - **An update installed while the program runs keeps its first-start protection:** the launcher judged the pending first start when the *old* release ended, so closing it normally dropped the protection of the new one, and ending it with an error rolled back a release that had never been started. It now judges only the release it ran, and a release rolled back before its first start no longer rolls back the working one as well.
 
 - **The table of versions names the next tool head firmware:** 0.5.6, with main firmware 0.5.6 and main bootloader 0.5.8 (`spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`).
