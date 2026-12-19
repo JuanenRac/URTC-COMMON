@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The table of versions is current again:** `spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json` are read again from the manifests of the repositories: the Gateway is at 0.1.5, the documentation generator at 0.2.3, and the Flasher, the Tester and the Updater carry shared code 0.3.7.
+
 - **The table of versions names the next Updater:** 0.3.9 (`spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`).
 
 - **The table of versions names the next programs:** Tester 0.6.5, Web studio 0.5.9 and Flasher 0.6.6 (`spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`).
