@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The README now starts with the name and e-mail of the author.
+
 - **The table of versions names the shared code 0.3.8 of every project that now carries it:** `spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json` are read again from the manifests.
 - **The table of versions names the shared code of firmware 0.5.7:** `spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json` are read again from the manifests.
 - **The table of versions is current again:** `spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json` are read again from the manifests: the Flasher, the Tester and the Updater carry shared code 0.3.8.
