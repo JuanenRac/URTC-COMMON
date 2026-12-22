@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The test launchers carry the licence line:** `test.sh` and `test.bat` are taken again from the shared tools, with the same header as in the other family; `tools/devtools.lock.json` holds the new hashes.
+
 - The README now starts with the name and e-mail of the author.
 
 - **The table of versions names the shared code 0.3.8 of every project that now carries it:** `spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json` are read again from the manifests.
