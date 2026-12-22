@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README states the current number of tests:** the badge, the At a glance row and the text of the eight README files say 3718, the number the suite collects.
+
 ### Changed
 
 - The README now starts with the name and e-mail of the author.
