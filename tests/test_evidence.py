@@ -134,3 +134,23 @@ def test_the_documented_fields_are_the_fields_of_the_code():
     assert tuple(schema["properties"]["transport"]["properties"]) == evidence.TRANSPORT_FIELDS
     assert tuple(schema["properties"]["artifacts"]["items"]["properties"]) == evidence.ARTIFACT_FIELDS
     assert set(schema["required"]) == {"format", "kind", "outcome", "timestamp_utc", "tool", "tool_version", "evidence_sha256"}
+
+
+@pytest.mark.parametrize("stamp", ["2026-01-02T03:04:05Z\n", "2026-01-02T03:04:05+01:00\n", "\u0662\u0660\u0662\u0666-01-02T03:04:05Z"])
+def test_a_timestamp_with_a_final_line_break_or_non_ascii_digits_is_refused(stamp):
+    record = sample()
+    record["timestamp_utc"] = stamp
+    assert any("timestamp_utc" in problem for problem in evidence.verify(record))
+
+
+@pytest.mark.parametrize("version", ["0.3.9\n", "\u0660.\u0663.\u0669"])
+def test_a_version_with_a_final_line_break_or_non_ascii_digits_is_refused(version):
+    record = sample()
+    record["subject"]["version_before"] = version
+    assert any("version_before" in problem for problem in evidence.verify(record))
+    assert evidence._version(version) is None
+
+
+def test_a_version_pair_of_booleans_is_not_a_version():
+    assert evidence._version((True, True)) is None
+    assert evidence._version((0, 4)) == "0.4"

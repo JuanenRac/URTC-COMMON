@@ -129,3 +129,10 @@ def test_a_history_that_cannot_be_written_does_not_stop_a_check(tmp_path, monkey
 def test_nothing_pending_means_nothing_to_clear(tmp_path):
     assert us.mark_started(tmp_path) is False
     assert us.mark_started(tmp_path / "missing") is False
+
+
+@pytest.mark.parametrize("name", ["urtc-tester-0.7.0-windows-x64.zip\n", "urtc-tester-\u0660.\u0667.\u0660-windows-x64.zip"])
+def test_a_package_name_with_a_final_line_break_or_non_ascii_digits_is_refused(tmp_path, name):
+    with pytest.raises(su.UpdateError) as refused:
+        _service(tmp_path, b"{}").prepare_local(tmp_path / name)
+    assert refused.value.code == "bad_package_name"

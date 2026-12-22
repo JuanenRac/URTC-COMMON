@@ -11,6 +11,7 @@ All notable changes to this project are documented here.
 ### Fixed
 
 - **The signed-package update no longer accepts an application name that ends in a line break, nor a size that is a bool:** the name pattern and the version pattern end with `\Z` instead of `$` (which also matches before a final line break), and an announced size of `true` is read as unknown instead of one byte.
+- **An evidence record no longer accepts a time or a version that ends in a line break or is written with non-ASCII digits, nor a pair of booleans as a version:** the patterns of `evidence.py` end with `\Z` and read ASCII only, `(True, True)` is no longer turned into the version `True.True`, and the name of a package picked by hand in `update_service.py` is held to the same rule.
 
 ### Changed
 
