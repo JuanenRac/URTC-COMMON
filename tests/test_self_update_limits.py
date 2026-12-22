@@ -53,7 +53,7 @@ def _fetch(package=b"", sha="", sig=""):
 
 
 # ---- the name of the application -------------------------------------------------------------------------------
-@pytest.mark.parametrize("app", ["", "a", "A1", "1ab", "-ab", "a_b", "a b", "a" * 42, "ñu"])
+@pytest.mark.parametrize("app", ["", "a", "A1", "1ab", "-ab", "a_b", "a b", "a" * 42, "ab\n", "ab\r\n", "ñu"])
 def test_an_application_name_outside_the_pattern_is_refused(app):
     with pytest.raises(su.UpdateError) as refused:
         su.find_update(_release(), app, "0.0.1", "windows-x64")
@@ -74,7 +74,7 @@ def test_a_package_of_exactly_the_limit_is_offered_and_one_byte_more_is_refused(
     assert refused.value.code == "too_big"
 
 
-@pytest.mark.parametrize("size", [False, -1, float("nan"), float("inf"), "10", None, [10]])
+@pytest.mark.parametrize("size", [True, False, -1, float("nan"), float("inf"), "10", None, [10]])
 def test_a_size_that_is_not_a_plain_count_is_read_as_unknown(size):
     offer = su.find_update(_release(size=size), "urtc-tester", "0.0.1", "windows-x64")
     assert offer is not None and offer.package.size == 0
@@ -314,3 +314,9 @@ def test_a_rollback_to_a_good_release_moves_current_back(tmp_path):
     with pytest.raises(su.UpdateError) as refused:
         su.rollback(root)
     assert refused.value.code == "nothing_to_roll_back"
+
+
+@pytest.mark.parametrize("text", ["1.2.3\n", "1.2.3\r\n", "1.2.3 "])
+def test_a_version_folder_name_with_a_trailing_line_break_or_space_is_not_a_version(text):
+    assert su._VERSION.match(text) is None
+    assert su.parse_version(text) == (1, 2, 3, 0)  # the readers strip a text they were handed on purpose

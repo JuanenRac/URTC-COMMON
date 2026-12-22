@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 - **Tests for branches the suite did not reach:** `tests/test_branch_gaps.py` covers the optional, derived and fixed fields of the frame builder and parser, the length rules, the refusals of the Ed25519 check, the length rules of the version command, the sensor frame and the numbers of a tool panel; `tests/test_update_service_gaps.py` covers a release listing that is not an object, a redirect to a host that is not allowed, packages picked by hand and a history that cannot be written.
 - **The README states the current number of tests:** the badge, the At a glance row and the text of the eight README files say 3780, the number the suite collects.
 
+### Fixed
+
+- **The signed-package update no longer accepts an application name that ends in a line break, nor a size that is a bool:** the name pattern and the version pattern end with `\Z` instead of `$` (which also matches before a final line break), and an announced size of `true` is read as unknown instead of one byte.
+
 ### Changed
 
 - The README now starts with the name and e-mail of the author.
