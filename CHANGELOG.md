@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- A stray control character that broke how a document is shown has been removed.
+
 ## [0.3.9] - Table of versions, strict version and name checks and more tests
 
 - **The table of versions names this set:** shared code 0.3.9, Flasher 0.6.8 and Updater 0.4.0 in `spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`.
