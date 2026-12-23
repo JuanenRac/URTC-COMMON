@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.9] - Table of versions, strict version and name checks and more tests
+
+- **The table of versions names this set:** shared code 0.3.9, Flasher 0.6.8 and Updater 0.4.0 in `spec/versions.json`, `docs/COMPATIBILITY.md` and `generated/compat.json`.
+
 - **The web studio catalog says why a long SPI transfer is refused:** `testerglobal.spi_too_many_bytes` in `spec/i18n/catalog/web-studio.json`, in the eight languages, for the panel of the SPI passthrough when more than seven bytes are typed.
 - **Tests for the limits of the signed-package update:** `tests/test_self_update_limits.py` covers the exact limits of the name of the application and of the announced size of a package (NaN, infinity, negative and text sizes read as unknown), the checksum and signature files (wrong length, non-hexadecimal, exactly 4096 bytes and one more), a package one byte longer or shorter than announced, a pinned key that is not hexadecimal, the member names that leave the folder, folder entries and the file and byte limits of a zip and a tar, a stale half install, an `app_info.json` that does not match the offer and a rollback to a release whose entry cannot be used.
 - **Tests for branches the suite did not reach:** `tests/test_branch_gaps.py` covers the optional, derived and fixed fields of the frame builder and parser, the length rules, the refusals of the Ed25519 check, the length rules of the version command, the sensor frame and the numbers of a tool panel; `tests/test_update_service_gaps.py` covers a release listing that is not an object, a redirect to a host that is not allowed, packages picked by hand and a history that cannot be written.
