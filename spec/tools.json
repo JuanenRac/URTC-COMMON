@@ -22,14 +22,16 @@
       },
       "watchdog_ms": 250,
       "pins_used": [
-        "PA0 (ADC1_IN1)",
-        "PB0 (TIM3_CH3 MOSFET)",
-        "PA4 (EXTI Limit/Endstop)"
+        "PA0 (T12 thermocouple ADC)",
+        "PA1 (heater MOSFET)",
+        "PB3 (STEP) - wire feeder",
+        "PB5 (DIR) - wire feeder",
+        "PB6 (driver enable) - wire feeder"
       ],
       "features": [
-        "PID Auto-Tune",
+        "Thermal PID Control",
         "ADC Thermocouple Reader",
-        "Sleep Mode Detection",
+        "Solder Wire Feeder",
         "Watchdog Safety Cutoff"
       ],
       "icon_frames": [
@@ -193,7 +195,7 @@
       "short_name": "Paste Dispenser",
       "kind": "motion",
       "category": "Shipped (v0.0)",
-      "description": "Millimetric syringe feed control powered by TMC2209 stepper driver for high-precision SMT solder paste deposition on PCBs.",
+      "description": "Millimetric syringe feed control with a stepper driver for solder paste deposition on PCBs.",
       "hero_metric": {
         "label": "DISPENSE RATE",
         "unit": "mm/s"
@@ -204,15 +206,13 @@
         "max": 10
       },
       "pins_used": [
-        "STEP/DIR/EN (TMC2209)",
-        "PB1 (Pressure Sense)",
-        "PA4 (Endstop)"
+        "PB3 (STEP)",
+        "PB5 (DIR)",
+        "PB6 (driver enable)"
       ],
       "features": [
-        "Micro-step Feed Control",
-        "Retract Pulse",
-        "Volumetric Calibration",
-        "Solder Syringe Pressure Shield"
+        "Stepper Feed Control",
+        "Direction Reversal"
       ],
       "icon_frames": [
         "PASTE_1",
@@ -311,7 +311,7 @@
       "short_name": "Liquid Dispenser",
       "kind": "motion",
       "category": "Shipped (v0.0)",
-      "description": "Viscosity-adapted liquid dispenser for high-viscosity thermal pastes, conformal gels, and UV adhesives.",
+      "description": "Stepper-driven dispenser for high-viscosity thermal pastes, conformal gels and UV adhesives.",
       "hero_metric": {
         "label": "FLOW RATE",
         "unit": "µL/s"
@@ -322,14 +322,13 @@
         "max": 50
       },
       "pins_used": [
-        "STEP/DIR/EN (TMC2209)",
-        "PA1 (Fluid Temp NTC)",
-        "PB5 (Valve Solenoid)"
+        "PB3 (STEP)",
+        "PB5 (DIR)",
+        "PB6 (driver enable)"
       ],
       "features": [
-        "Anti-Drip Retraction",
-        "Fluid Viscosity Profile",
-        "Pneumatic Assist"
+        "Stepper Feed Control",
+        "Direction Reversal"
       ],
       "icon_frames": [
         "LIQUID_1",
@@ -350,7 +349,7 @@
       "short_name": "Screwdriver",
       "kind": "motion",
       "category": "Shipped (v0.0)",
-      "description": "Precision rotation and torque-limiting screwdriver for automatic M2-M4 electronics assembly.",
+      "description": "Screwdriver rotation through the stepper interface for electronics assembly. Torque limiting is planned: there is no torque sensing yet.",
       "hero_metric": {
         "label": "TORQUE LIMIT",
         "unit": "N·cm"
@@ -361,15 +360,13 @@
         "max": 35
       },
       "pins_used": [
-        "PB8/PB9 (I2C1 Current Sense)",
-        "PB0 (PWM Motor)",
-        "PA4 (Bit Limit Switch)"
+        "PB3 (STEP)",
+        "PB5 (DIR)",
+        "PB6 (driver enable)"
       ],
       "features": [
-        "Dynamic Stall Detection",
-        "Screw Depth Sensing",
         "Reversible Drive",
-        "Torque Ramp Control"
+        "Stepper Rotation"
       ],
       "icon_frames": [
         "SCREW_1",
@@ -390,7 +387,7 @@
       "short_name": "Vacuum Pickup",
       "kind": "telemetry",
       "category": "Shipped (v0.0)",
-      "description": "High-speed vacuum pick-and-place head with real-time pressure feedback for IC and passive component handling.",
+      "description": "Vacuum pick-and-place head with pressure and part-detect readings for IC and passive component handling.",
       "hero_metric": {
         "label": "VACUUM LEVEL",
         "unit": "kPa"
@@ -401,14 +398,12 @@
         "max": 0
       },
       "pins_used": [
-        "PB4 (Pump PWM)",
-        "PA1 (Pressure Sensor ADC)",
-        "PB5 (Blow-off Solenoid)"
+        "PB0 (pressure sensor ADC)",
+        "PB3 (digital part sensor)"
       ],
       "features": [
         "Part Detect Feedback",
-        "Quick Blow-Off Release",
-        "Vacuum Pump PWM Control"
+        "Pressure Reading (ADC)"
       ],
       "icon_frames": [
         "VACUUM_1",
@@ -475,16 +470,17 @@
       },
       "watchdog_ms": 250,
       "pins_used": [
-        "PA8 (PWM Speed)",
-        "PA3 (FGIN Tachometer Input)",
-        "PA4 (FRIN Direction)",
-        "PB9 (DRILL_BRAKE)"
+        "PA8 (PWM speed)",
+        "PA3 (FGIN tachometer input)",
+        "PA4 (FRIN direction)",
+        "PB9 (brake)",
+        "PB3 (endstop)"
       ],
       "features": [
         "Dynamic Braking",
-        "Optical Tachometer Reading",
+        "Tachometer Reading",
         "Direction Switch",
-        "Dedicated Enable Line"
+        "Dedicated Brake Line"
       ],
       "icon_frames": [
         "DRILL_1",
@@ -606,7 +602,7 @@
       "short_name": "Gripper (Gimbal)",
       "kind": "motion",
       "category": "Shipped (v0.0)",
-      "description": "High-sensitivity 3-phase BLDC gimbal motor gripper for delicate object compliance and soft-touch gripping.",
+      "description": "Gripper moved through the stepper interface for delicate objects.",
       "hero_metric": {
         "label": "GRIP FORCE",
         "unit": "N"
@@ -617,13 +613,12 @@
         "max": 15
       },
       "pins_used": [
-        "PA8/PA9/PA10 (TIM1 3-Phase)",
-        "PA0 (Angle Sensor Encoder)"
+        "PB3 (STEP)",
+        "PB5 (DIR)",
+        "PB6 (driver enable)"
       ],
       "features": [
-        "FOC Compliance Control",
-        "Soft Touch Detection",
-        "Position/Torque Dual Mode"
+        "Stepper Drive"
       ],
       "icon_frames": [
         "GIMBAL_1",
@@ -644,7 +639,7 @@
       "short_name": "Gripper (NEMA)",
       "kind": "motion",
       "category": "Shipped (v0.0)",
-      "description": "High-force mechanical jaw driven by TMC2209 stepper for heavy payload handling and rigid mechanical clamping.",
+      "description": "Mechanical jaw driven by a stepper motor for rigid clamping.",
       "hero_metric": {
         "label": "CLAMP POSITION",
         "unit": "%"
@@ -655,14 +650,12 @@
         "max": 100
       },
       "pins_used": [
-        "STEP/DIR/EN (TMC2209)",
-        "PA4 (Homing Switch)",
-        "PA1 (Current Sense)"
+        "PB3 (STEP)",
+        "PB5 (DIR)",
+        "PB6 (driver enable)"
       ],
       "features": [
-        "StallGuard Load Detection",
-        "Variable Current Hold",
-        "Auto-Homing Sequence"
+        "Stepper Drive"
       ],
       "icon_frames": [
         "NEMA_1",
@@ -683,7 +676,7 @@
       "short_name": "AOI Inspection",
       "kind": "telemetry",
       "category": "Shipped (v0.0)",
-      "description": "Automated Optical Inspection lighting controller with stroboscopic ring LED flash and camera shutter synchronization.",
+      "description": "Optical inspection lighting with stroboscopic or continuous ring LED flash.",
       "hero_metric": {
         "label": "FLASH POWER",
         "unit": "%"
@@ -694,14 +687,13 @@
         "max": 100
       },
       "pins_used": [
-        "PB6 (WS2812B Ring Data)",
-        "PA4 (Cam Shutter Sync In)",
-        "PB7 (Strobe Trigger)"
+        "PB1 (LED ring data)",
+        "PB3 (endstop)"
       ],
       "features": [
-        "Stroboscopic Pulse (10µs)",
-        "RGB Color Matrix",
-        "Camera Trigger Out"
+        "Stroboscopic Pulse (1 to 500 ms)",
+        "RGB Ring Colour",
+        "Endstop Input"
       ],
       "icon_frames": [
         "AOI_1",
@@ -806,7 +798,7 @@
       "short_name": "Laser Engraver",
       "kind": "actuator",
       "category": "Shipped (v0.0)",
-      "description": "High-power 10W optical laser engraver/cutter with hardware interlock loop and 250ms CAN heartbeat watchdog shutdown.",
+      "description": "10W laser engraver/cutter with an interlock output and a 250ms CAN heartbeat watchdog shutdown.",
       "hero_metric": {
         "label": "LASER POWER",
         "unit": "%"
@@ -818,15 +810,14 @@
       },
       "watchdog_ms": 250,
       "pins_used": [
-        "PA8 (PWM Laser Modulation)",
-        "PA4 (Safety Interlock Door)",
-        "PA1 (Diode Temp)"
+        "PA8 (PWM laser modulation)",
+        "PB6 (safety interlock output)",
+        "PB3 (endstop)"
       ],
       "features": [
-        "Hardware Watchdog Lockdown",
+        "Communication Watchdog Cutoff",
         "PWM Power Scale",
-        "Safety Interlock Loop",
-        "Air Assist Solenoid"
+        "Safety Interlock Output"
       ],
       "icon_frames": [
         "LASER_1",
@@ -921,10 +912,15 @@
       },
       "watchdog_ms": 250,
       "pins_used": [
-        "PA0 (NTC Thermistor)",
-        "PB0 (Heater MOSFET)",
-        "PA8 (25kHz Fan PWM)",
-        "PA11 (Fan Tach Input)"
+        "PB0 (hotend NTC ADC)",
+        "PA1 (heater MOSFET)",
+        "PA8 (layer fan PWM)",
+        "PA3 (layer fan tachometer)",
+        "PA5 (hotend fan PWM)",
+        "PA6 (hotend fan tachometer)",
+        "PB3 (STEP) - extruder",
+        "PB5 (DIR) - extruder",
+        "PB6 (driver enable) - extruder"
       ],
       "features": [
         "PID Nozzle Control",
@@ -1168,13 +1164,12 @@
         "max": 99999
       },
       "pins_used": [
-        "PA4 (EXTI High Priority Probe)",
-        "PB6 (Ring LED Status)"
+        "PB3 (probe input, EXTI3)"
       ],
       "features": [
-        "Sub-microsecond Trigger Latency",
-        "Hardware Debounce Filter",
-        "Surface Point Digitizer"
+        "Hardware Interrupt Input",
+        "Debounce Filter",
+        "Impact Counter"
       ],
       "icon_frames": [
         "PROBE_1",
@@ -1243,14 +1238,12 @@
         "max": 180
       },
       "pins_used": [
-        "STEP/DIR/EN (TMC2209)",
-        "PA4 (Homing Switch)",
-        "Expansion I2C (Vacuum)"
+        "PB3 (STEP)",
+        "PB5 (DIR)",
+        "PB6 (driver enable)"
       ],
       "features": [
-        "360° Continuous Rotation",
-        "Micro-degree Accuracy",
-        "Vacuum Link Integration"
+        "Rotary A-Axis Stepper"
       ],
       "icon_frames": [
         "PNP_1",
@@ -1271,9 +1264,9 @@
       "short_name": "Electromagnet",
       "kind": "actuator",
       "category": "Expansion (v0.1)",
-      "description": "PWM-driven electromagnetic pickup for ferromagnetic component handling and fast magnetic release.",
+      "description": "On/off electromagnetic pickup for ferromagnetic parts.",
       "hero_metric": {
-        "label": "COIL CURRENT",
+        "label": "COIL (ABOVE 0 = ON)",
         "unit": "%"
       },
       "limits": {
@@ -1282,13 +1275,11 @@
         "max": 100
       },
       "pins_used": [
-        "PB0 (High-Current MOSFET)",
-        "PA1 (Coil Temp Sense)"
+        "PA1 (coil MOSFET, on/off)"
       ],
       "features": [
-        "Reverse Demagnetization Pulse",
-        "Duty Cycle Power Saver",
-        "Thermal Protection"
+        "On/Off Coil Drive",
+        "Optional Release on Communication Loss"
       ],
       "icon_frames": [
         "MAG_1",
@@ -1333,7 +1324,7 @@
       "short_name": "Spot Welder",
       "kind": "actuator",
       "category": "Expansion (v0.1)",
-      "description": "Millisecond-precise dual pulse spot welder controller for battery pack nickel tab fabrication with contact sensing.",
+      "description": "Timed pulse spot welder for battery pack nickel strips, fired only on contact.",
       "hero_metric": {
         "label": "PULSE TIME",
         "unit": "ms"
@@ -1344,13 +1335,12 @@
         "max": 100
       },
       "pins_used": [
-        "PB0 (Gate Driver Trigger)",
-        "PA4 (Contact Pressure Switch)"
+        "PA1 (weld pulse output)",
+        "PB3 (contact sensor)"
       ],
       "features": [
-        "Pre-weld Cleanup Pulse",
-        "Contact Safety Gating",
-        "Energy Monitor"
+        "Timed Weld Pulse",
+        "Contact Safety Gating"
       ],
       "icon_frames": [
         "WELD_1",
@@ -1410,7 +1400,7 @@
       "short_name": "Conformal Coating",
       "kind": "external",
       "category": "Expansion (v0.1)",
-      "description": "Automated airbrush and spray valve for applying protective conformal acrylic/silicone coating to finished PCBs.",
+      "description": "Identification profile of a conformal coating airbrush: the spray valve is driven by the robot mainboard, not by this board.",
       "hero_metric": {
         "label": "ATOMIZER AIR",
         "unit": "PSI"
@@ -1421,13 +1411,10 @@
         "max": 60
       },
       "pins_used": [
-        "PB4 (Air Pressure Valve)",
-        "PB5 (Fluid Needle Stepper)"
+        "No pin of this board (identification only)"
       ],
       "features": [
-        "Fan Pattern Adjustment",
-        "Solvent Purge Cycle",
-        "Anti-Clog Pulsing"
+        "Tool Identification Only"
       ],
       "icon_frames": [
         "AIR_1",
@@ -1445,7 +1432,7 @@
       "short_name": "Vacuum Gripper (LG)",
       "kind": "motion",
       "category": "Expansion (v0.1)",
-      "description": "Multi-cup suction array controller for unpopulated FR4 panel loader and large metal sheet handling.",
+      "description": "Multi-cup suction array head moved through the stepper interface for unpopulated FR4 panels.",
       "hero_metric": {
         "label": "PANEL VACUUM",
         "unit": "kPa"
@@ -1456,14 +1443,12 @@
         "max": 0
       },
       "pins_used": [
-        "PB4 (Master Vacuum Valve)",
-        "PA1 (Array Pressure sensor)",
-        "Expansion GPIO"
+        "PB3 (STEP)",
+        "PB5 (DIR)",
+        "PB6 (driver enable)"
       ],
       "features": [
-        "4-Zone Selective Vacuum",
-        "Panel Seating Sensor",
-        "Emergency Blow-Off"
+        "Shared Stepper Motion"
       ],
       "icon_frames": [
         "VACARRAY_1",
@@ -1495,13 +1480,12 @@
         "max": 36
       },
       "pins_used": [
-        "Advanced Expansion I2C (ADS1115 16-bit ADC)",
-        "PA4 (Probe Contact)"
+        "PB3 (digital input)",
+        "Expansion I2C (ADS1115 16-bit ADC)"
       ],
       "features": [
-        "16-bit ADC Resolution",
-        "Resistance / Voltage Mode",
-        "Kelvin 4-Wire Measurement"
+        "16-bit ADC (expansion board)",
+        "Voltage Reading"
       ],
       "icon_frames": [
         "TESTER_1",
@@ -1602,7 +1586,7 @@
       "short_name": "UV Curing",
       "kind": "actuator",
       "category": "Expansion (v0.1)",
-      "description": "High-power 365nm/395nm UV LED arrays for rapid 2-second curing of optical adhesives and solder mask touchups.",
+      "description": "UV LED head for curing optical adhesives and solder mask touch-ups.",
       "hero_metric": {
         "label": "UV INTENSITY",
         "unit": "%"
@@ -1614,14 +1598,11 @@
       },
       "watchdog_ms": 250,
       "pins_used": [
-        "PB0 (UV Driver MOSFET)",
-        "PA1 (Heatsink NTC)",
-        "PA4 (Safety Shield Switch)"
+        "PA8 (PWM UV intensity)"
       ],
       "features": [
-        "Dual Wavelength Control",
-        "Exposure Timer",
-        "Over-Temp Thermal Throttle"
+        "PWM Intensity",
+        "Communication Watchdog Cutoff"
       ],
       "icon_frames": [
         "UV_1",
@@ -1694,14 +1675,13 @@
       },
       "watchdog_ms": 250,
       "pins_used": [
-        "PA0 (K-Type Thermocouple Amplifier)",
-        "PB0 (Heater PWM)",
-        "PA8 (Blower Fan PWM)"
+        "PA0 (thermocouple ADC)",
+        "PA1 (heater MOSFET)",
+        "PA8 (blower PWM)"
       ],
       "features": [
-        "Auto Cool-Down Standby",
-        "Airflow Rate Regulation",
-        "PID Temperature Hold"
+        "PID Temperature Hold",
+        "Airflow Rate Regulation"
       ],
       "icon_frames": [
         "HOTAIR_1",
@@ -1785,7 +1765,7 @@
       "short_name": "Press-Fit Inserter",
       "kind": "external",
       "category": "Expansion (v0.1)",
-      "description": "Linear press cylinder for seating heavy press-fit connectors, headers, and mechanical standoffs onto PCBs.",
+      "description": "Identification profile of a press-fit inserter: the cylinder is driven by the robot mainboard, not by this board.",
       "hero_metric": {
         "label": "PRESS FORCE",
         "unit": "N"
@@ -1796,14 +1776,10 @@
         "max": 1000
       },
       "pins_used": [
-        "PB4 (Press Solenoid)",
-        "PA1 (Load Cell Strain Gauge)",
-        "PA4 (Bottom Limit)"
+        "No pin of this board (identification only)"
       ],
       "features": [
-        "Load Cell Force Profile",
-        "Depth Limit Stop",
-        "Double-Tap Seating"
+        "Tool Identification Only"
       ],
       "icon_frames": [
         "PRESS_1",
@@ -1821,7 +1797,7 @@
       "short_name": "Crimping Actuator",
       "kind": "motion",
       "category": "Expansion (v0.1)",
-      "description": "High-torque crimping actuator driven via expansion TMC5160A stepper driver (10 A design aim) for automated wiring harness assembly.",
+      "description": "Crimping actuator driven by the expansion board TMC5160A stepper driver (10 A design aim) for wiring harness assembly.",
       "hero_metric": {
         "label": "CRIMP CYCLE",
         "unit": "mm"
@@ -1832,13 +1808,15 @@
         "max": 8
       },
       "pins_used": [
-        "Expansion SPI (TMC5160A Driver, 10 A design aim)",
-        "Expansion DIAG0 (StallGuard)"
+        "PB12 (expansion STEP)",
+        "PB13 (expansion DIR)",
+        "PB14 (expansion enable)",
+        "PC15 (DIAG0)",
+        "Expansion SPI (TMC5160A, 10 A design aim)"
       ],
       "features": [
-        "TMC5160 High Current Mode (10 A design aim)",
-        "StallGuard Force Peak",
-        "Strip Length Control"
+        "Expansion Stepper Driver (10 A design aim)",
+        "DIAG0 Stall Input"
       ],
       "icon_frames": [
         "CRIMP_1",
@@ -1948,13 +1926,10 @@
         "max": 150
       },
       "pins_used": [
-        "Advanced Expansion Slave (STM32F303CB)",
-        "I2C2 MLX90640 Thermal Sensor"
+        "Expansion I2C (MLX90640, directly or through the slave chip)"
       ],
       "features": [
-        "32x24 IR Matrix Heatmap",
-        "Short Circuit Auto-Detect",
-        "Over-temperature Alarm"
+        "32x24 IR Matrix Heatmap"
       ],
       "icon_frames": [
         "THERM_1",
@@ -2066,7 +2041,7 @@
       "short_name": "Paste Jetting",
       "kind": "actuator",
       "category": "Expansion (v0.1)",
-      "description": "Piezoelectric droplet dispenser for jetting sub-milligram solder paste droplets onto 0201 passives and fine-pitch QFN pads.",
+      "description": "Solder paste jetting valve timed by the PWM of the expansion slave chip.",
       "hero_metric": {
         "label": "JET FREQ",
         "unit": "Hz"
@@ -2077,13 +2052,10 @@
         "max": 500
       },
       "pins_used": [
-        "Advanced Expansion Slave TIM1 PWM (Sub-ms precision)",
-        "PB1 (Heated Nozzle)"
+        "Expansion I2C (PWM of the slave chip)"
       ],
       "features": [
-        "Sub-millisecond Local PWM",
-        "Viscosity Thermal Control",
-        "Droplet Count Profiler"
+        "Sub-millisecond Local PWM"
       ],
       "icon_frames": [
         "JET_1",
@@ -2203,7 +2175,7 @@
       "short_name": "Ultrasonic Welder",
       "kind": "actuator",
       "category": "Expansion (v0.1)",
-      "description": "28kHz high-frequency ultrasonic transducer driver for sealing plastic enclosures and staking mechanical pins.",
+      "description": "Timed pulse output for an external ultrasonic welding generator.",
       "hero_metric": {
         "label": "WELD TIME",
         "unit": "ms"
@@ -2214,13 +2186,10 @@
         "max": 2000
       },
       "pins_used": [
-        "PB0 (Ultrasonic Generator Enable)",
-        "PA1 (Acoustic Amplitude ADC)"
+        "PA1 (weld pulse output)"
       ],
       "features": [
-        "Resonance Frequency Lock",
-        "Weld Energy Integration",
-        "Solidification Hold Time"
+        "Timed Weld Pulse"
       ],
       "icon_frames": [
         "SONIC_1",

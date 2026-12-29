@@ -219,6 +219,14 @@ def test_the_clear_error_command_does_not_lift_a_stop_of_the_stack():
     assert board.system_error and board.clear_result == p.CLEAR_ERROR_REFUSED_NOT_CLEARABLE
 
 
+def test_the_clear_error_command_does_not_lift_a_stop_latched_after_another_error():
+    # the head already had a liftable error when the master fell silent: the reason kept is the first one, the stop is latched all the same
+    board = VirtualBoard(features=p.FEATURE_ESTOP_FOLLOW | p.FEATURE_CLEAR_ERROR, error_reason=p.ERROR_REASON_NONE, clear_result=0)
+    board.error_reason = p.ERROR_REASON_COMMS_WATCHDOG
+    board.handle(p.CAN_ID_CLEAR_ERROR, p.MAGIC_CLEAR_ERROR)
+    assert board.system_error and board.clear_result == p.CLEAR_ERROR_REFUSED_NOT_CLEARABLE
+
+
 def test_a_release_does_not_lift_an_error_that_did_not_come_from_a_stop():
     board = VirtualBoard(features=p.FEATURE_ESTOP_FOLLOW)
     board.handle(p.ESTOP_CAN_ID, ALIVE_TRIPPED(1))
