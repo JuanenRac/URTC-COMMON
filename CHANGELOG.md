@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **Updater texts** for the refusals that protect local work and for a signed release already installed, in the eight languages.
+
 - **Web Studio texts** for a read error on the serial port and for a lost port, in the eight languages.
 
 - **Updating a program keeps what the person had next to it:** settings, trusted keys, records, evidence, plans and firmware are brought to `data` beside the releases, and a release is removed only after its data is there.
