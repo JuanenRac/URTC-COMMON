@@ -299,7 +299,8 @@ def rack_vectors() -> dict:
     # Short link scenarios: each step is (time, frame) and the decision the firmware takes.
     scenarios = [
         {"name": "apply, retransmit, stale, new", "steps": [
-            (0, rk.encode_set_preheat(10, 0, 200)), (20, rk.encode_set_preheat(10, 0, 200)), (40, rk.encode_set_preheat(9, 0, 250)), (60, rk.encode_set_preheat(11, 0, 250))]},
+            (0, rk.encode_set_preheat(10, 0, 200)), (20, rk.encode_set_preheat(10, 0, 200)), (40, rk.encode_set_preheat(9, 0, 250)), (60, rk.encode_set_preheat(11, 0, 250)),
+            (80, rk.encode_set_preheat(11, 0, 0)), (100, rk.encode_set_preheat(3, 0, 0)), (120, rk.encode_set_preheat(10, 0, 250))]},
         {"name": "refused command sends the tool to the safe state", "steps": [
             (0, rk.encode_set_preheat(1, 0, 200)), (10, rk.encode_set_preheat(2, 0, 500)), (20, rk.encode_set_preheat(2, 0, 200))]},
         {"name": "silence resets the sequences", "steps": [
@@ -455,6 +456,8 @@ class _Watchdog:
         if prev is not None:
             d = (seq - prev) & 0xFF
             if d == 0 or d >= 128:
+                if target == 0:  # an order to switch off is never discarded as old
+                    return {"action": "set_target", "tool": tool, "temp": 0, "ack": 1, "reply": reply("repeat", tool)}
                 return {**none, "ack": 1, "reply": reply("repeat", tool)}
         last = self.accepted.get(tool)
         if last is not None and ((now - last) & 0xFFFFFFFF) < rk.COMMAND_MIN_INTERVAL_MS:
