@@ -6,8 +6,13 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **Updating a program keeps what the person had next to it:** settings, trusted keys, records, evidence, plans and firmware are brought to `data` beside the releases, and a release is removed only after its data is there.
+- **The clear-error command never lifts a stop of the stack that is latched:** the reason kept with an error is the first one there was, so a head with an earlier liftable error could be cleared after the emergency stop had latched. `clear_error_decision` takes `stop_latched`, the simulated board passes it, and the shared vectors replay the cases.
+- **The tool catalog shows the pins, sensors and protections the firmware has:** wrong pins (heater, pumps, valves, gripper, ring, probe, fan tachometer) are corrected, and the features that no firmware code provides (a laser door interlock, torque sensing, energy monitoring, a demagnetization pulse and others) are no longer announced.
+- **Reading with a timeout of 0 gives what has already arrived:** on SLCAN adapters it never returned a frame, so the head picker lost its selection, and on SocketCAN an empty socket was reported as a read error.
 - **The simulated rack switches a heater off whatever the sequence number of the order says:** an order of 0 that looked like a repeat or an old frame (a sender that restarted and counts again from the start) was acknowledged and dropped. It is applied now, the recorded sequence number stays, and the shared rack vectors replay the case.
 
+- **Texts to confirm the release of an energised electromagnet**, in the eight languages of the tester catalog.
 - **Screenshots in the README:** pictures of this repository running on made-up sample data, with a caption in each of the eight languages.
 - A stray control character that broke how a document is shown has been removed.
 

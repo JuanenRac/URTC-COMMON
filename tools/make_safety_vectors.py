@@ -29,29 +29,35 @@ OUT = ROOT / "conformance" / "safety_policy_vectors.json"
 OUT_H = ROOT / "generated" / "safety_policy_vectors.h"
 
 CLEAR_INPUTS = [
-    # feature, latched, reason, temperature, actuators_off
-    (False, True, R.ERROR_REASON_COMMS_WATCHDOG, 20, True),
-    (False, False, R.ERROR_REASON_NONE, 20, True),
-    (True, False, R.ERROR_REASON_NONE, 20, True),
-    (True, True, R.ERROR_REASON_TOOL_ID, 20, True),
-    (True, True, R.ERROR_REASON_COMMS_WATCHDOG, 49, True),
-    (True, True, R.ERROR_REASON_COMMS_WATCHDOG, 50, True),
-    (True, True, R.ERROR_REASON_COMMS_WATCHDOG, 51, True),
-    (True, True, R.ERROR_REASON_THERMAL, 0, True),
-    (True, True, R.ERROR_REASON_THERMAL, 300, True),
-    (True, True, R.ERROR_REASON_SENSOR, sp.TEMPERATURE_UNKNOWN, True),
-    (True, True, R.ERROR_REASON_COMMS_WATCHDOG, 20, False),
-    (True, True, R.ERROR_REASON_STEPPER_SILENCE, 20, False),
-    (True, True, R.ERROR_REASON_MAGNET_RELEASE, 0, True),
-    (True, True, R.ERROR_REASON_FAN_STALL, 35, True),
-    (True, True, R.ERROR_REASON_UNKNOWN, 20, True),
-    (True, True, R.ERROR_REASON_TOOL_ID, 300, False),
-    (True, True, R.ERROR_REASON_THERMAL, sp.TEMPERATURE_UNKNOWN, False),
-    (False, False, R.ERROR_REASON_TOOL_ID, sp.TEMPERATURE_UNKNOWN, False),
-    (True, True, R.ERROR_REASON_ESTOP, 20, True),
-    (True, True, R.ERROR_REASON_ESTOP_SILENCE, 20, True),
-    (True, True, R.ERROR_REASON_ESTOP, 300, False),
-    (False, True, R.ERROR_REASON_ESTOP, 20, True),
+    # feature, latched, reason, temperature, actuators_off, stop_latched
+    (False, True, R.ERROR_REASON_COMMS_WATCHDOG, 20, True, False),
+    (False, False, R.ERROR_REASON_NONE, 20, True, False),
+    (True, False, R.ERROR_REASON_NONE, 20, True, False),
+    (True, True, R.ERROR_REASON_TOOL_ID, 20, True, False),
+    (True, True, R.ERROR_REASON_COMMS_WATCHDOG, 49, True, False),
+    (True, True, R.ERROR_REASON_COMMS_WATCHDOG, 50, True, False),
+    (True, True, R.ERROR_REASON_COMMS_WATCHDOG, 51, True, False),
+    (True, True, R.ERROR_REASON_THERMAL, 0, True, False),
+    (True, True, R.ERROR_REASON_THERMAL, 300, True, False),
+    (True, True, R.ERROR_REASON_SENSOR, sp.TEMPERATURE_UNKNOWN, True, False),
+    (True, True, R.ERROR_REASON_COMMS_WATCHDOG, 20, False, False),
+    (True, True, R.ERROR_REASON_STEPPER_SILENCE, 20, False, False),
+    (True, True, R.ERROR_REASON_MAGNET_RELEASE, 0, True, False),
+    (True, True, R.ERROR_REASON_FAN_STALL, 35, True, False),
+    (True, True, R.ERROR_REASON_UNKNOWN, 20, True, False),
+    (True, True, R.ERROR_REASON_TOOL_ID, 300, False, False),
+    (True, True, R.ERROR_REASON_THERMAL, sp.TEMPERATURE_UNKNOWN, False, False),
+    (False, False, R.ERROR_REASON_TOOL_ID, sp.TEMPERATURE_UNKNOWN, False, False),
+    (True, True, R.ERROR_REASON_ESTOP, 20, True, False),
+    (True, True, R.ERROR_REASON_ESTOP_SILENCE, 20, True, False),
+    (True, True, R.ERROR_REASON_ESTOP, 300, False, False),
+    (False, True, R.ERROR_REASON_ESTOP, 20, True, False),
+    # the reason kept is the first one, which may be liftable; the stop of the stack latched later: never lifted
+    (True, True, R.ERROR_REASON_COMMS_WATCHDOG, 20, True, True),
+    (True, True, R.ERROR_REASON_THERMAL, 20, True, True),
+    (True, True, R.ERROR_REASON_STEPPER_SILENCE, 300, False, True),
+    (False, True, R.ERROR_REASON_COMMS_WATCHDOG, 20, True, True),
+    (True, False, R.ERROR_REASON_NONE, 20, True, True),
 ]
 LIMIT_INPUTS = [
     (0, 0), (1, 0), (100, 500), (500, 500), (1000, 500), (1500, 500), (4000, 500), (4000, 0), (10000, 500), (100000, 500), (100000, 2000), (100000, 1),
@@ -79,8 +85,8 @@ def build() -> dict:
             "stepper_silence_percent": R.STEPPER_SILENCE_PERCENT, "magnet_silence_ms": R.MAGNET_SILENCE_MS, "default_speed_sps": sp.DEFAULT_SPEED_SPS,
         },
         "clear": [
-            {"feature_on": f, "error_latched": e, "reason": r, "temperature_c": t, "actuators_off": a, "result": sp.clear_error_decision(f, e, r, t, a)}
-            for f, e, r, t, a in CLEAR_INPUTS
+            {"feature_on": f, "error_latched": e, "reason": r, "temperature_c": t, "actuators_off": a, "stop_latched": s, "result": sp.clear_error_decision(f, e, r, t, a, s)}
+            for f, e, r, t, a, s in CLEAR_INPUTS
         ],
         "stepper_limit": [{"steps": s, "speed_sps": v, "limit_ms": sp.stepper_silence_limit_ms(s, v)} for s, v in LIMIT_INPUTS],
         "stepper_stop": [
@@ -107,7 +113,7 @@ def c_header(data: dict) -> str:
         "",
         "#include <stdint.h>",
         "",
-        "typedef struct { uint8_t feature_on, error_latched, reason; uint16_t temperature_c; uint8_t actuators_off, result; } safety_clear_case_t;",
+        "typedef struct { uint8_t feature_on, error_latched, reason; uint16_t temperature_c; uint8_t actuators_off, stop_latched, result; } safety_clear_case_t;",
         "typedef struct { uint32_t steps, speed_sps, limit_ms; } safety_limit_case_t;",
         "typedef struct { uint8_t feature_on, moving; uint32_t silence_ms, limit_ms; uint8_t stop; } safety_stop_case_t;",
         "typedef struct { uint8_t watchdog_on, release_on, energised; uint32_t silence_ms; uint8_t release; } safety_magnet_case_t;",
@@ -115,7 +121,7 @@ def c_header(data: dict) -> str:
         "",
         "static const safety_clear_case_t SAFETY_CLEAR_CASES[] = {",
     ]
-    lines += [f"    {{{b(c['feature_on'])}, {b(c['error_latched'])}, {c['reason']}, {c['temperature_c']}u, {b(c['actuators_off'])}, {c['result']}}}," for c in data["clear"]]
+    lines += [f"    {{{b(c['feature_on'])}, {b(c['error_latched'])}, {c['reason']}, {c['temperature_c']}u, {b(c['actuators_off'])}, {b(c['stop_latched'])}, {c['result']}}}," for c in data["clear"]]
     lines += ["};", "", "static const safety_limit_case_t SAFETY_LIMIT_CASES[] = {"]
     lines += [f"    {{{c['steps']}u, {c['speed_sps']}u, {c['limit_ms']}u}}," for c in data["stepper_limit"]]
     lines += ["};", "", "static const safety_stop_case_t SAFETY_STOP_CASES[] = {"]

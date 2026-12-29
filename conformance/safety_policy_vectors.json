@@ -15,6 +15,7 @@
       "reason": 5,
       "temperature_c": 20,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 2
     },
     {
@@ -23,6 +24,7 @@
       "reason": 0,
       "temperature_c": 20,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 2
     },
     {
@@ -31,6 +33,7 @@
       "reason": 0,
       "temperature_c": 20,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 3
     },
     {
@@ -39,6 +42,7 @@
       "reason": 4,
       "temperature_c": 20,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 4
     },
     {
@@ -47,6 +51,7 @@
       "reason": 5,
       "temperature_c": 49,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 1
     },
     {
@@ -55,6 +60,7 @@
       "reason": 5,
       "temperature_c": 50,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 5
     },
     {
@@ -63,6 +69,7 @@
       "reason": 5,
       "temperature_c": 51,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 5
     },
     {
@@ -71,6 +78,7 @@
       "reason": 2,
       "temperature_c": 0,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 1
     },
     {
@@ -79,6 +87,7 @@
       "reason": 2,
       "temperature_c": 300,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 5
     },
     {
@@ -87,6 +96,7 @@
       "reason": 3,
       "temperature_c": 65535,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 5
     },
     {
@@ -95,6 +105,7 @@
       "reason": 5,
       "temperature_c": 20,
       "actuators_off": false,
+      "stop_latched": false,
       "result": 6
     },
     {
@@ -103,6 +114,7 @@
       "reason": 7,
       "temperature_c": 20,
       "actuators_off": false,
+      "stop_latched": false,
       "result": 6
     },
     {
@@ -111,6 +123,7 @@
       "reason": 8,
       "temperature_c": 0,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 1
     },
     {
@@ -119,6 +132,7 @@
       "reason": 6,
       "temperature_c": 35,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 1
     },
     {
@@ -127,6 +141,7 @@
       "reason": 1,
       "temperature_c": 20,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 1
     },
     {
@@ -135,6 +150,7 @@
       "reason": 4,
       "temperature_c": 300,
       "actuators_off": false,
+      "stop_latched": false,
       "result": 4
     },
     {
@@ -143,6 +159,7 @@
       "reason": 2,
       "temperature_c": 65535,
       "actuators_off": false,
+      "stop_latched": false,
       "result": 5
     },
     {
@@ -151,6 +168,7 @@
       "reason": 4,
       "temperature_c": 65535,
       "actuators_off": false,
+      "stop_latched": false,
       "result": 2
     },
     {
@@ -159,6 +177,7 @@
       "reason": 9,
       "temperature_c": 20,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 4
     },
     {
@@ -167,6 +186,7 @@
       "reason": 10,
       "temperature_c": 20,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 4
     },
     {
@@ -175,6 +195,7 @@
       "reason": 9,
       "temperature_c": 300,
       "actuators_off": false,
+      "stop_latched": false,
       "result": 4
     },
     {
@@ -183,7 +204,53 @@
       "reason": 9,
       "temperature_c": 20,
       "actuators_off": true,
+      "stop_latched": false,
       "result": 2
+    },
+    {
+      "feature_on": true,
+      "error_latched": true,
+      "reason": 5,
+      "temperature_c": 20,
+      "actuators_off": true,
+      "stop_latched": true,
+      "result": 4
+    },
+    {
+      "feature_on": true,
+      "error_latched": true,
+      "reason": 2,
+      "temperature_c": 20,
+      "actuators_off": true,
+      "stop_latched": true,
+      "result": 4
+    },
+    {
+      "feature_on": true,
+      "error_latched": true,
+      "reason": 7,
+      "temperature_c": 300,
+      "actuators_off": false,
+      "stop_latched": true,
+      "result": 4
+    },
+    {
+      "feature_on": false,
+      "error_latched": true,
+      "reason": 5,
+      "temperature_c": 20,
+      "actuators_off": true,
+      "stop_latched": true,
+      "result": 2
+    },
+    {
+      "feature_on": true,
+      "error_latched": false,
+      "reason": 0,
+      "temperature_c": 20,
+      "actuators_off": true,
+      "stop_latched": true,
+      "result": 3
     }
   ],
   "stepper_limit": [

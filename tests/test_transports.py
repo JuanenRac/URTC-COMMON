@@ -157,6 +157,17 @@ def test_slcan_returns_none_when_nothing_arrives(slcan_port):
     assert slcan_port.read_frame(0.01) is None
 
 
+def test_slcan_with_a_timeout_of_zero_gives_what_has_already_arrived(slcan_port):
+    slcan_port.ser.rx += b"t1000\rt1011AA\rt1021BB\r"
+    assert [slcan_port.read_frame(0) for _ in range(4)] == [(0x100, b""), (0x101, b"\xaa"), (0x102, b"\xbb"), None]
+
+
+def test_slcan_with_a_timeout_of_zero_never_waits_on_an_empty_port(slcan_port):
+    reads = []
+    slcan_port.ser.read = lambda size=1: reads.append(size) or b""
+    assert slcan_port.read_frame(0) is None and reads == []
+
+
 def test_open_clears_a_stale_half_line(slcan_port):
     slcan_port.ser.rx += b"t7F98"
     assert slcan_port.read_frame(0.005) is None  # the half line is now in the application-level buffer
@@ -249,6 +260,14 @@ def can0(monkeypatch):
 def test_socketcan_binds_the_interface_and_sets_a_short_timeout(can0):
     transport, sock = can0
     assert sock.address == ("can0",) and sock.timeouts == [0.05]
+
+
+def test_socketcan_with_nothing_to_read_without_blocking_is_quiet(can0):
+    transport, sock = can0
+    logged = []
+    transport.log = logged.append
+    sock.incoming.append(BlockingIOError(errno.EAGAIN, "Resource temporarily unavailable"))
+    assert transport.read_frame(0) is None and logged == []
 
 
 def test_a_failed_bind_closes_the_socket_and_is_a_typed_error():
