@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **Web Studio texts** for a read error on the serial port and for a lost port, in the eight languages.
+
 - **Updating a program keeps what the person had next to it:** settings, trusted keys, records, evidence, plans and firmware are brought to `data` beside the releases, and a release is removed only after its data is there.
 - **The clear-error command never lifts a stop of the stack that is latched:** the reason kept with an error is the first one there was, so a head with an earlier liftable error could be cleared after the emergency stop had latched. `clear_error_decision` takes `stop_latched`, the simulated board passes it, and the shared vectors replay the cases.
 - **The tool catalog shows the pins, sensors and protections the firmware has:** wrong pins (heater, pumps, valves, gripper, ring, probe, fan tachometer) are corrected, and the features that no firmware code provides (a laser door interlock, torque sensing, energy monitoring, a demagnetization pulse and others) are no longer announced.
