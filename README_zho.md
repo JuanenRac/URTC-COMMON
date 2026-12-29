@@ -106,6 +106,18 @@ URTC-COMMON 是工具头 CAN 协议以数据形式只写一次的地方，这样
 
 本仓库各部分如何协作：谁在使用它、它包含什么、它依赖什么。图片由 `docs/architecture.json` 绘制，并与代码核对。
 
+<!-- urtc-section:screenshots -->
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/conformance-and-describe.png" alt="协议的命令行工具" width="100%">
+</p>
+
+<p align="center"><em>针对软件包运行的共享测试向量，以及按字节解释的三个标识符。</em></p>
+<!-- /urtc-section:screenshots -->
+
 ## 🚀 快速开始
 
 **要求：** Python 3.10 或更高版本；测试需要 pytest 和 jsonschema；用生成的 TypeScript 运行向量需要 Node 22.18 或更高版本（可选）
@@ -152,7 +164,7 @@ URTC-COMMON/
 ├── qml/                                             各程序共用的 Qt Quick 窗口
 ├── tests/                                           单元测试及与相邻仓库的比较
 ├── .github/                                         CI 工作流以及 Issue 和 Pull Request 模板
-├── images/                                          横幅和本 README 的图片
+├── images/                                          横幅图、图标、图片和屏幕截图
 ├── build.sh build.bat                               构建脚本
 ├── build-test.sh build-test.bat                     构建并测试的脚本，不会修改仓库内容
 ├── test.sh test.bat                                 运行测试

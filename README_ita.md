@@ -106,6 +106,18 @@ URTC-COMMON è il luogo in cui il protocollo CAN della testa utensile viene scri
 
 Come si incastrano le parti di questo repository: chi lo usa, che cosa contiene e da che cosa dipende. L'immagine è disegnata da `docs/architecture.json` e verificata rispetto al codice.
 
+<!-- urtc-section:screenshots -->
+## 🖼️ Schermate
+
+Catturate su un banco di prova con dati di esempio inventati e senza alcuna installazione reale dietro.
+
+<p align="center">
+  <img src="images/screenshots/conformance-and-describe.png" alt="La riga di comando del protocollo" width="100%">
+</p>
+
+<p align="center"><em>I vettori condivisi eseguiti sul pacchetto, e tre identificatori spiegati byte per byte.</em></p>
+<!-- /urtc-section:screenshots -->
+
 ## 🚀 Avvio rapido
 
 **Requisiti:** Python 3.10 o successivo; pytest e jsonschema per i test; Node 22.18 o successivo per eseguire il TypeScript generato sui vettori (facoltativo)
@@ -152,7 +164,7 @@ URTC-COMMON/
 ├── qml/                                             finestre Qt Quick condivise dai programmi
 ├── tests/                                           test unitari e il confronto con i repository vicini
 ├── .github/                                         workflow di CI e modelli per issue e pull request
-├── images/                                          banner e immagini di questo README
+├── images/                                          banner, icona, immagini e schermate
 ├── build.sh build.bat                               script di compilazione
 ├── build-test.sh build-test.bat                     script di compilazione e test che non cambiano nulla nel repository
 ├── test.sh test.bat                                 eseguono i test
