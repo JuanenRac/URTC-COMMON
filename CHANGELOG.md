@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Screenshots in the README:** pictures of this repository running on made-up sample data, with a caption in each of the eight languages.
 - A stray control character that broke how a document is shown has been removed.
 
 ## [0.3.9] - Table of versions, strict version and name checks and more tests

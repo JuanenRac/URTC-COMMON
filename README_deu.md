@@ -106,6 +106,18 @@ URTC-COMMON ist der Ort, an dem das CAN-Protokoll des Werkzeugkopfs einmal als D
 
 Wie die Teile dieses Repositorys zusammenpassen: wer es nutzt, was es enthält und wovon es abhängt. Das Bild wird aus `docs/architecture.json` gezeichnet und gegen den Code geprüft.
 
+<!-- urtc-section:screenshots -->
+## 🖼️ Screenshots
+
+Aufgenommen auf einem Prüfstand mit erfundenen Beispieldaten und ohne eine echte Anlage dahinter.
+
+<p align="center">
+  <img src="images/screenshots/conformance-and-describe.png" alt="Die Kommandozeile des Protokolls" width="100%">
+</p>
+
+<p align="center"><em>Die gemeinsamen Testvektoren gegen das Paket, und drei Kennungen Byte für Byte erklärt.</em></p>
+<!-- /urtc-section:screenshots -->
+
 ## 🚀 Schnellstart
 
 **Voraussetzungen:** Python 3.10 oder neuer; pytest und jsonschema für die Tests; Node 22.18 oder neuer, um das erzeugte TypeScript gegen die Vektoren auszuführen (optional)
@@ -152,7 +164,7 @@ URTC-COMMON/
 ├── qml/                                             Qt-Quick-Fenster, die die Programme teilen
 ├── tests/                                           Unit-Tests und der Vergleich mit den Nachbar-Repositorys
 ├── .github/                                         CI-Workflow sowie Vorlagen für Issues und Pull Requests
-├── images/                                          Banner und Bilder dieses READMEs
+├── images/                                          Banner, Symbol, README-Bilder und Screenshots
 ├── build.sh build.bat                               Build-Skripte
 ├── build-test.sh build-test.bat                     Build- und Testskripte, die im Repository nichts ändern
 ├── test.sh test.bat                                 führen die Tests aus

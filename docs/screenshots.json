@@ -1,0 +1,27 @@
+{
+  "screens": [
+    {
+      "file": "conformance-and-describe.png",
+      "alt": {
+        "en": "The command line of the protocol",
+        "es": "La línea de órdenes del protocolo",
+        "de": "Die Kommandozeile des Protokolls",
+        "fr": "La ligne de commande du protocole",
+        "it": "La riga di comando del protocollo",
+        "ja": "プロトコルのコマンドライン",
+        "zh": "协议的命令行工具",
+        "pt": "A linha de comandos do protocolo"
+      },
+      "caption": {
+        "en": "The shared vectors run against the package, and three identifiers explained byte by byte.",
+        "es": "Los vectores compartidos ejecutados contra el paquete, y tres identificadores explicados byte a byte.",
+        "de": "Die gemeinsamen Testvektoren gegen das Paket, und drei Kennungen Byte für Byte erklärt.",
+        "fr": "Les vecteurs partagés exécutés sur le paquet, et trois identifiants expliqués octet par octet.",
+        "it": "I vettori condivisi eseguiti sul pacchetto, e tre identificatori spiegati byte per byte.",
+        "ja": "パッケージに対する共有テストベクターと、3 つの ID のバイト単位の説明。",
+        "zh": "针对软件包运行的共享测试向量，以及按字节解释的三个标识符。",
+        "pt": "Os vetores partilhados executados contra o pacote, e três identificadores explicados byte a byte."
+      }
+    }
+  ]
+}

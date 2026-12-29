@@ -106,6 +106,18 @@ URTC-COMMON は、ツールヘッドの CAN プロトコルをデータとして
 
 このリポジトリの各部分の関係：誰が使い、何を持ち、何に依存するか。図は `docs/architecture.json` から描かれ、コードと照合されます。
 
+<!-- urtc-section:screenshots -->
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/conformance-and-describe.png" alt="プロトコルのコマンドライン" width="100%">
+</p>
+
+<p align="center"><em>パッケージに対する共有テストベクターと、3 つの ID のバイト単位の説明。</em></p>
+<!-- /urtc-section:screenshots -->
+
 ## 🚀 クイックスタート
 
 **必要なもの：** Python 3.10 以降。テスト用に pytest と jsonschema。生成された TypeScript をベクトルに対して実行するには Node 22.18 以降（任意）
@@ -152,7 +164,7 @@ URTC-COMMON/
 ├── qml/                                             各プログラムが共有する Qt Quick ウィンドウ
 ├── tests/                                           ユニットテストと隣接リポジトリとの比較
 ├── .github/                                         CI ワークフローと Issue・プルリクエストのテンプレート
-├── images/                                          バナーとこの README の画像
+├── images/                                          バナー、アイコン、画像、スクリーンショット
 ├── build.sh build.bat                               ビルドスクリプト
 ├── build-test.sh build-test.bat                     リポジトリを変更しないビルド・テストのスクリプト
 ├── test.sh test.bat                                 テストを実行

@@ -106,6 +106,18 @@ URTC-COMMON est l'endroit où le protocole CAN de la tête d'outil est écrit un
 
 Comment les parties de ce dépôt s'articulent : qui l'utilise, ce qu'il contient et de quoi il dépend. L'image est dessinée à partir de `docs/architecture.json` et vérifiée par rapport au code.
 
+<!-- urtc-section:screenshots -->
+## 🖼️ Captures d'écran
+
+Capturées sur un banc d'essai avec des données d'exemple fictives et sans installation réelle derrière.
+
+<p align="center">
+  <img src="images/screenshots/conformance-and-describe.png" alt="La ligne de commande du protocole" width="100%">
+</p>
+
+<p align="center"><em>Les vecteurs partagés exécutés sur le paquet, et trois identifiants expliqués octet par octet.</em></p>
+<!-- /urtc-section:screenshots -->
+
 ## 🚀 Démarrage rapide
 
 **Prérequis :** Python 3.10 ou plus récent ; pytest et jsonschema pour les tests ; Node 22.18 ou plus récent pour exécuter le TypeScript généré contre les vecteurs (facultatif)
@@ -143,7 +155,7 @@ La suite compte 3863 tests (`python -m pytest tests -q`). Ils vérifient la spé
 ```text
 URTC-COMMON/
 ├── spec/                                            la spécification, les profils d'outils, les versions et le catalogue de textes
-├── src/urtc_common/                                 le paquet Python : protocole, SLCAN, transports, carte virtuelle, auto-mise à jour
+├── src/urtc_common/                                 le paquet Python : protocole, SLCAN, transports, carte virtuelle, mise à jour automatique
 ├── tools/                                           générateurs avec --check, vendor_copy.py et les contrôles de CI partagés
 ├── docs/                                            contrats, format, guide de migration et tableaux générés
 ├── conformance/                                     les vecteurs partagés
@@ -152,7 +164,7 @@ URTC-COMMON/
 ├── qml/                                             fenêtres Qt Quick partagées par les programmes
 ├── tests/                                           tests unitaires et la comparaison avec les dépôts voisins
 ├── .github/                                         workflow de CI et modèles d'issues et de pull requests
-├── images/                                          bannière et images de ce README
+├── images/                                          bannière, icône, images et captures du README
 ├── build.sh build.bat                               scripts de compilation
 ├── build-test.sh build-test.bat                     scripts de compilation et de test qui ne changent rien dans le dépôt
 ├── test.sh test.bat                                 lancent les tests
