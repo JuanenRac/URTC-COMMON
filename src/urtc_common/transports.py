@@ -196,7 +196,7 @@ class SLCAN:
     def _check_accepted(self, command: str) -> None:
         """An adapter answers CR to a command it takes and BELL to one it does not; one that answers nothing is taken at its word."""
         try:
-            waiting = self.ser.in_waiting
+            waiting = getattr(self.ser, "in_waiting", 0)
             answer = self.ser.read(waiting) if waiting > 0 else b""
         except (self._serial_exception, OSError) as exc:
             raise SLCANError(f"serial read failed (adapter disconnected?): {exc}") from exc
