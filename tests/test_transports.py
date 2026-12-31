@@ -698,3 +698,96 @@ def test_mock_ignores_a_start_frame_cut_short_like_the_bootloader_ignores_a_fram
     assert drain(board) == []
     board.send_frame(protocol.CAN_ID_START_UPDATE, struct.pack(">II", 8, protocol.HARDWARE_ID_MAIN))
     assert drain(board) == [(0x7F5, b"\x02"), (0x7F5, b"\x03")]
+
+
+# =============================================================================
+# refusals, stuck writes, unplugged adapters and the bit rate of python-can
+# =============================================================================
+class RefusingSerial(FakeSerial):
+    """An adapter that answers BELL to the commands named in ``refuse`` (the first letter) and CR to the rest."""
+
+    refuse = ""
+
+    def write(self, data):
+        super().write(data)
+        self.rx += b"\a" if data[:1].decode() in type(self).refuse else b"\r"
+        return len(data)
+
+
+def _refusing(monkeypatch, refuse, lines=None):
+    monkeypatch.setattr(time, "sleep", lambda _seconds: None)
+    RefusingSerial.refuse = refuse
+    module = types.SimpleNamespace(Serial=RefusingSerial, SerialException=FakeSerialException)
+    return transports.SLCAN("COM-FAKE", serial_module=module, settle_seconds=0, log=None if lines is None else lines.append)
+
+
+@pytest.mark.parametrize("refused", ["S", "O", "L"])
+def test_slcan_says_when_the_adapter_does_not_open_the_channel(monkeypatch, refused):
+    port = _refusing(monkeypatch, refused)
+    with pytest.raises(transports.SLCANError, match="refused"):
+        port.open_channel(listen_only=refused == "L")
+
+
+def test_slcan_opens_when_only_the_close_of_a_closed_channel_is_refused(monkeypatch):
+    port = _refusing(monkeypatch, "C")
+    port.open_channel()
+    assert port.listen_only is False
+
+
+def test_slcan_counts_and_says_the_frames_the_adapter_refuses(monkeypatch):
+    lines: list[str] = []
+    port = _refusing(monkeypatch, "", lines)
+    port.open_channel()
+    before = port.refusals
+    assert port.refused_since(before, wait=0) is False
+    RefusingSerial.refuse = "t"
+    port.send_frame(0x100, b"\x00")
+    port.ser.rx += b"t1231AB\r"
+    assert port.refused_since(before, wait=0) is True
+    assert port.refusals == before + 1 and len(lines) == 1 and "0x07" in lines[0]
+    assert port.read_frame(timeout=0) == (0x123, b"\xab")   # looking for refusals loses no frame
+
+
+def test_slcan_has_a_limit_for_writing_and_says_when_it_runs_out(slcan_port):
+    assert slcan_port.ser.write_timeout == 0.5
+
+    def stuck(_data):
+        raise FakeSerialException("Write timeout")
+
+    slcan_port.ser.write = stuck
+    with pytest.raises(transports.SLCANError, match="Write timeout"):
+        slcan_port.send_frame(0x100)
+
+
+def test_an_unplugged_adapter_is_a_typed_error_also_when_the_system_raises_it(slcan_port):
+    class Unplugged(FakeSerial):
+        @property
+        def in_waiting(self):
+            raise OSError(errno.EIO, "Input/output error")
+
+    slcan_port.ser.__class__ = Unplugged
+    with pytest.raises(transports.SLCANError, match="Input/output"):
+        slcan_port.read_frame(timeout=0.01)
+
+
+def test_a_port_that_cannot_be_opened_is_a_typed_error():
+    def missing(*_args, **_kwargs):
+        raise FakeSerialException("no such port")
+
+    with pytest.raises(transports.SLCANError, match="no such port"):
+        transports.SLCAN("COM-NONE", serial_module=types.SimpleNamespace(Serial=missing, SerialException=FakeSerialException), settle_seconds=0)
+
+
+@pytest.mark.parametrize("code,rate", [("6", 500_000), ("8", 1_000_000), ("4", 125_000), (None, 500_000)])
+def test_python_can_opens_at_the_speed_asked_for(code, rate):
+    opened: list[int] = []
+    module = types.SimpleNamespace(Bus=lambda **kwargs: opened.append(kwargs["bitrate"]) or object())
+    transports.PythonCAN("pcan:PCAN_USBBUS1", bitrate=500_000, can_module=module).open_channel(code)
+    assert opened == [rate]
+
+
+def test_python_can_says_that_listening_is_only_in_the_program():
+    lines: list[str] = []
+    module = types.SimpleNamespace(Bus=lambda **kwargs: object())
+    transports.PythonCAN("pcan:PCAN_USBBUS1", log=lines.append, can_module=module).open_channel(listen_only=True)
+    assert len(lines) == 1 and "acknowledge" in lines[0]

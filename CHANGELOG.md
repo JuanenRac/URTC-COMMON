@@ -10,6 +10,11 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **An SLCAN adapter that refuses is heard:** a channel it does not open is an error instead of "connected", refused frames are counted and said, and `refused_since` lets a program confirm an off order.
+- **A stuck adapter no longer blocks every send:** writing has a limit of half a second.
+- **python-can opens at the speed asked for**, and says that listening only is done by the program.
+- **An unplugged adapter or a port that cannot be opened gives the transport's own error**, also when the system raises it.
+
 - **Updater texts** for the refusals that protect local work and for a signed release already installed, in the eight languages.
 
 - **Web Studio texts** for a read error on the serial port and for a lost port, in the eight languages.
