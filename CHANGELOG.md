@@ -4,7 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.4.0] - Refused adapters, protected updates and clearer refusals
+
 ### Changed
+
+- **The README states the current number of tests (3913)** and the compatibility table lists the current version of every project.
 
 - **The text of the stop-all button of Web Studio says that it also releases the electromagnet**, and the flasher has a text for a release that comes without the signature record of an image.
 
