@@ -8,6 +8,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The compatibility table states that the flasher, the tester and the updater carry the shared code of 0.4.0.**
+
 - **The README states the current number of tests (3913)** and the compatibility table lists the current version of every project.
 
 - **The text of the stop-all button of Web Studio says that it also releases the electromagnet**, and the flasher has a text for a release that comes without the signature record of an image.
