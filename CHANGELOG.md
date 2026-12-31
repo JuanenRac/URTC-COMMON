@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **The text of the stop-all button of Web Studio says that it also releases the electromagnet**, and the flasher has a text for a release that comes without the signature record of an image.
+
 ### Fixed
 
 - **Updater texts** for the refusals that protect local work and for a signed release already installed, in the eight languages.
