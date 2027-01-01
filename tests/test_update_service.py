@@ -16,6 +16,7 @@ from pathlib import Path
 
 import make_update_package as mk
 import pytest
+from conftest import workspace
 
 from urtc_common import launcher
 from urtc_common import self_update as su
@@ -76,9 +77,10 @@ def service(tmp_path, fetch, installed="0.4.0", policy=None, busy=None):
 def test_the_pinned_key_identifier_is_derived_from_the_key_and_the_same_key_signs_the_images():
     assert svc.RELEASE_KEY_ID == hashlib.sha256(bytes.fromhex(svc.RELEASE_PUBLIC_KEY_HEX)).hexdigest()[:16]
     assert len(svc.RELEASE_PUBLIC_KEY_HEX) == 64
-    sibling = Path(__file__).resolve().parents[2] / "URTC" / "tools" / "release_sign.py"
-    if sibling.is_file():
-        assert svc.RELEASE_PUBLIC_KEY_HEX in sibling.read_text(encoding="utf-8")
+    sibling = workspace() / "URTC" / "tools" / "release_sign.py"
+    if not sibling.is_file():
+        pytest.skip("URTC is not checked out next to this repository: the key of its release tool was not compared")
+    assert svc.RELEASE_PUBLIC_KEY_HEX in sibling.read_text(encoding="utf-8")
 
 
 # ---- the options ------------------------------------------------------------------------------------------------

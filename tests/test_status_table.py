@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 import status_table
+from conftest import workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -66,7 +67,7 @@ def test_a_file_edited_by_hand_is_reported(monkeypatch, tmp_path):
 
 
 def test_the_repositories_next_to_this_one_still_say_what_the_file_says():
-    base = ROOT.parent
+    base = workspace()
     if not (base / "URTC" / "urtc.project.json").is_file():
         pytest.skip("the other repositories are not next to this one")
     assert status_table.check(status_table.load(), base) == []

@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from conftest import workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -59,7 +60,7 @@ def test_the_shared_tools_row_names_no_protocol_code(tmp_path):
 
 @pytest.mark.parametrize("repo", sorted(compat_table.CODE_LOCKS))
 def test_the_named_lock_exists_in_the_repository(repo):
-    folder = ROOT.parent / repo
+    folder = workspace() / repo
     if not folder.is_dir():
         pytest.skip(f"{repo} is not checked out next to this repository")
     assert (folder / compat_table.CODE_LOCKS[repo] / "urtc_common.lock.json").is_file()

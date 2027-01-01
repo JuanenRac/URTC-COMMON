@@ -12,10 +12,11 @@ import re
 from pathlib import Path
 
 import pytest
+from conftest import workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = {tool["id"]: tool for tool in json.loads((ROOT / "spec" / "tools.json").read_text(encoding="utf-8"))["tools"]}
-FIRMWARE_HEADER = ROOT.parent / "URTC" / "src" / "F303-master" / "firmware_common.h"
+FIRMWARE_HEADER = workspace() / "URTC" / "src" / "F303-master" / "firmware_common.h"
 
 STEP = {"PB3", "PB5", "PB6"}
 EXPECTED = {
