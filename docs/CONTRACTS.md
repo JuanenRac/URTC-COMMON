@@ -17,7 +17,7 @@ The CAN bus of the tool head is the one contract that crosses the firmware, two 
 | Part | Where | What it fixes |
 |---|---|---|
 | Frame table | `messages` | 107 identifiers: name, direction, who handles it, the tools it is valid for, the length rule of every layout, every field (offset, type, range, enumeration), the gates (critical error, boot sequence, magic payload), the timing (telemetry period, watchdog), and which implementations define it |
-| Magic payloads | `magic_payloads` | The four 4-byte values that make a destructive or one-shot command obeyed: enter the bootloader, authorise one downgrade, erase the saved state, reset the solder feeder position |
+| Magic payloads | `magic_payloads` | The five 4-byte values that make a destructive or one-shot command obeyed: enter the bootloader, authorise one downgrade, erase the saved state, reset the solder feeder position, clear a latched error |
 | Enumerations | `enums` | Tool profiles (25 plus the invalid marker), bootloader status, verify-fail reason, thermal fault, reset-cause flags, expansion board type, sensor variant and the small value sets of the commands |
 | Constants | `constants` | The bitrate, the HardwareIDs, the flash page, the patch encoding, the timing every host must respect (watchdogs, grace window, acknowledgement timeout) and the limits the hosts offer |
 | Registers | `registers` | The 27 registers of the expansion slave over its I2C link bus (bootloader and application), each tied to the CAN identifier that relays it |
@@ -56,12 +56,12 @@ The vectors are computed with a small packer of their own, written apart from th
 
 `implemented_by` in the specification records, for every identifier, whether the firmware, URTC-FLASHER, URTC-TESTER and URTC-WEB-STUDIO define it. The counts below are read from the specification, and `tests/test_siblings.py` compares them with the text of the other repositories whenever those are checked out next to this one.
 
-| Implementation | Identifiers defined | Of 100 |
+| Implementation | Identifiers defined | Of 107 |
 |---|---|---|
-| Firmware | 96 | all but 0x7EA to 0x7ED, the addressing of a bootloader by serial number, the signature chunks and the key identifier: designed and tested on the host, no bootloader sends or obeys them yet |
-| URTC-WEB-STUDIO | 89 | not 0x1AA, 0x1AB, 0x1AC, 0x1AD, 0x1B8, 0x220 to 0x222, 0x7EA to 0x7EC (it reads 0x7ED, the key identifier) |
-| URTC-TESTER | 62 | no bootloader or slave bridge frames (nor 0x7EA to 0x7ED); only the version patch frame (0x7E9) of the bootloader group; no 0x1A0, 0x1A2, 0x1A4, 0x1A6, 0x1AC, 0x1AD, 0x1B8 to 0x1BA |
-| URTC-FLASHER | 39 | the bootloader (0x7ED, the key identifier, among them), the slave bridge and the configuration registers only |
+| Firmware | 107 | every identifier |
+| URTC-WEB-STUDIO | 92 | not 0x1AA, 0x1AB, 0x1AC, 0x1AD, 0x1B8, 0x220 to 0x222, 0x7EA to 0x7EC (it reads 0x7ED, the key identifier) |
+| URTC-TESTER | 65 | no bootloader or slave bridge frames (nor 0x7EA to 0x7ED); only the version patch frame (0x7E9) of the bootloader group; no 0x1A0, 0x1A2, 0x1A4, 0x1A6, 0x1AC, 0x1AD, 0x1B8 to 0x1BA |
+| URTC-FLASHER | 41 | the bootloader (0x7ED, the key identifier, among them), the slave bridge and the configuration registers only |
 
 Ten identifiers are defined by all three host tools. The table of every identifier is [`PROTOCOL_TABLE.md`](PROTOCOL_TABLE.md).
 
@@ -75,7 +75,7 @@ Two links of the family do not travel on the CAN bus of the tool head but follow
 | Tool rack, serial | start byte `0xA5`, version, sequence, command, length, payload, CRC-8; the temperature of `SET_PREHEAT` is two bytes, big-endian | rack serial frame version 2 | `conformance/rack_vectors.json`, `generated/rack_vectors.h` | `rack_sim.py` |
 | Vision head, sensor | start byte `0xB6`, version, sensor, sequence, timestamp (four bytes, big-endian), length, payload, CRC-8; a thermal reading is a signed 16-bit number in hundredths of a degree, big-endian | sensor frame version 2 | `conformance/sensor_vectors.json`, `generated/sensor_vectors.h` | `sensor_frame.py` |
 
-Version 1 of both frames was little-endian. A receiver at version 2 refuses a version 1 frame as an unsupported version, so an old sender can never be read as a different number. The CAN protocol of the tool head itself is unchanged (`protocol_version` stays at 1); the rack frames are an additive section of the specification and the reply is the same three bytes as the payload of the serial acknowledgement and refusal.
+Version 1 of both frames was little-endian. A receiver at version 2 refuses a version 1 frame as an unsupported version, so an old sender can never be read as a different number. The CAN protocol of the tool head itself is unchanged (the rack frames did not raise `protocol_version`, which is 2 today); the rack frames are an additive section of the specification and the reply is the same three bytes as the payload of the serial acknowledgement and refusal.
 
 ## Free configuration of a head
 
@@ -86,7 +86,7 @@ A head whose five ID jumpers all read 1 (`0x1F`) takes its tool from a register 
 These are facts the specification records instead of hiding. None of them is changed by this repository.
 
 1. **Two identifiers that no host implements.** `0x220` and `0x221` (write and read any application register of the expansion slave) exist in the firmware and are described in the prose of the firmware repository. The fault recorder (`0x1A8` and `0x1A9`) is read by URTC-TESTER and URTC-WEB-STUDIO, which export it as CSV and JSON. The health frame and the heater PID frames (`0x1B8` to `0x1BA`), like the multinode switch, have no panel in the hosts yet.
-2. **`0x220` and `0x221` have no magic payload, and a built firmware has no list of registers.** Any node on the bus can write any application register of the expansion slave (PWM channels, sensor configuration). The bus has no sender authentication, so a host that implements them should restrict them to the registers it needs. The source of the firmware now drops the register that enters the bootloader and every register that is not on a closed list; a binary that includes that list has not been built yet, and the frames of the specification do not describe the list. A host should still send only the registers it needs.
+2. **`0x220` and `0x221` have no magic payload, and what limits them is the firmware.** Any node on the bus can write any application register of the expansion slave (PWM channels, sensor configuration). The bus has no sender authentication, so a host that implements them should restrict them to the registers it needs. The firmware drops the register that enters the bootloader and every register that is not on a closed list (`src/common/urtc_slave_regs.h` of the firmware repository); the frames of the specification do not describe the list. A host should still send only the registers it needs.
 3. **The firmware accepts longer frames than the prose says.** For 16 identifiers (0x120, 0x130, 0x140, 0x150, 0x160, 0x170, 0x173, 0x178, 0x1B0, 0x1C0, 0x1D0, 0x1E0, 0x1F0, 0x200, 0x252, 0x254) the prose gives an exact length and the firmware checks only a minimum; `firmware_accepts_dlc` records the real check of all 36 identifiers that have one. A sender follows the layout; a receiver ignores extra bytes.
 4. **`0x120` is valid for more tools than the prose lists.** The prose names tools 1, 2, 3, 6, 7 and the soldering iron's feeder; the firmware routing table also sends tools 12 and 16 there, and both host tools already treat them as plain steppers.
 5. **The read-back data frames are not always eight bytes.** The prose says eight; the bootloader sends the last frame as short as the image size requires (`0x7FE`, variant `data`).

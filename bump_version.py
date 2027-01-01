@@ -14,9 +14,9 @@
 # The row of this repository in the compatibility table is written first, so
 # the notes of the release never name the previous version.
 #
-# Called from build.bat/build.sh right before the environment is prepared,
-# so every real build carries a version 1 higher than the last real build.
-# Also runs standalone (`python bump_version.py`) - stdlib only, no deps.
+# Run it by hand when a version is released (`python bump_version.py`); the
+# build scripts do not change versions. It moves pyproject.toml, __init__.py,
+# urtc.project.json and the compatibility table. Stdlib only, no deps.
 # =============================================================================
 from __future__ import annotations
 
@@ -70,6 +70,15 @@ def main() -> int:
 
     new_text = text[: match.start()] + f'version = "{new_str}"' + text[match.end():]
     PYPROJECT_FILE.write_text(new_text, encoding="utf-8")
+
+    # The manifest carries the same number: one command leaves the three places alike.
+    manifest = ROOT / "urtc.project.json"
+    if manifest.is_file():
+        changed, count = re.subn(rf'("version"\s*:\s*"){re.escape(old_str)}(")', rf"\g<1>{new_str}\g<2>", manifest.read_text(encoding="utf-8"), count=1)
+        if count != 1:
+            print(f"ERROR: {manifest.name} does not name version {old_str}; set it by hand to {new_str}", file=sys.stderr)
+            return 1
+        manifest.write_text(changed, encoding="utf-8", newline="\n")
 
     # Keep the package's own __version__ mirrored, if present.
     if INIT_FILE.is_file():

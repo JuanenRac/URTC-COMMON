@@ -1,11 +1,11 @@
 # Bootloader identity and image authentication
 
-**Status: designed, with portable C and a Python reference tested on the host. Nothing is built for a board and nothing is flashed.** No bootloader calls this code yet. The identifiers `0x7EA` to `0x7ED` are confirmed and written in `spec/can_protocol.json` with the formats below. Where a statement says what a bootloader does, it describes what the code in `firmware_base/` does on the host.
+**Status: portable C and a Python reference tested on the host, and used by the main bootloader of the firmware** (the install decision, the signed downgrade order and the addressing by serial number). The key rotation is built only with `URTC_BL_ROTATION_COMMAND`, which is off by default. None of this is recorded as run on a board. The identifiers `0x7EA` to `0x7ED` are confirmed and written in `spec/can_protocol.json` with the formats below. Where a statement says what a bootloader does, it describes what the code in `firmware_base/` does.
 
-Two things are missing from the bootloaders today, and they are designed together because both change what happens between the host and a board during an update:
+Two questions shaped this design, answered together because both change what happens between the host and a board during an update:
 
 1. **Which head is it?** The bootloader has no identity. With several heads on one bus every bootloader answers `0x7F8` with `0x7F9`/`0x7FA`, and the answer to "what version is installed?" is ambiguous.
-2. **Who signed this?** Images are authenticated with an HMAC-SHA256 whose key is built into the bootloader. Anyone who can read a bootloader can sign an image. An Ed25519 signature needs only a *public* key in the bootloader, so reading it gives no power to sign.
+2. **Who signed this?** The earlier bootloaders authenticated images with an HMAC-SHA256 whose key was built into them: anyone who could read one could sign an image. An Ed25519 signature needs only a *public* key in the bootloader, so reading it gives no power to sign.
 
 | Piece | File |
 |---|---|
@@ -196,11 +196,11 @@ The first bootloader of the transition ships with `ed25519_only` from the start 
 
 ### Size, time and the implementation
 
-Estimates, **not measured on a board** (nothing is built for one):
+Estimates, **not measured on a board**:
 
 * **Code and data:** the verifier, the SHA-512 and the constants are expected to take roughly 5 to 8 KB of flash (including the 640-byte round-constant table) against about 12 KB free in the master bootloader. To be measured with the real toolchain; the slave bootloader's free space is not known yet.
 * **RAM:** about 2 to 3 KB of stack at the deepest point (the curve points and the temporaries of an addition). No heap.
-* **Time:** one verification is two scalar multiplications by a 256-bit scalar. On a 72 MHz Cortex-M4 this is expected to be of the order of a second. It runs once, after the last data frame. The code calls `URTC_ED25519_YIELD()` every 8 bits of each scalar, which the bootloader defines to refresh its watchdog.
+* **Time:** one verification is two scalar multiplications by a 256-bit scalar. On a 64 MHz Cortex-M4 this is expected to be of the order of a second. It runs once, after the last data frame. The code calls `URTC_ED25519_YIELD()` every 8 bits of each scalar, which the bootloader defines to refresh its watchdog.
 * **Implementation:** written for this repository under the licence of the repository (GPL-3.0-or-later). The group arithmetic follows the compact **TweetNaCl** design (Bernstein, Lange, Schwabe and others, public domain): 16 limbs of 16 bits and no data-dependent table lookups. The constants are standard (RFC 8032 and FIPS 180-4; the file `tools/make_bootloader_auth_vectors.py` and the tests check them against an independent Python implementation, and the C code against the RFC 8032 vectors). No other code was copied. Two checks that the original leaves to the caller are made: the scalar of the signature must be below the group order, and a public key whose `y` is not reduced is refused. Verification only: the code holds no secret.
 * **Timing:** the data-dependent branches in verification are on public values (the signature and the public key); the final comparison is constant-time.
 

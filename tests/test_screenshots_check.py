@@ -12,6 +12,8 @@ from pathlib import Path
 
 import readme_sections as rs
 import screenshots_check as sc
+import pytest
+from conftest import workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 PNG = sc.PNG_MAGIC + b"\x00" * 64
@@ -86,10 +88,11 @@ def test_the_section_is_written_after_architecture_in_the_eight_languages(tmp_pa
 
 
 def test_the_sibling_repositories_with_screenshots_are_valid_and_carry_the_section():
-    base = ROOT.parent
+    base = workspace()
     repos = [path for path in base.glob("URTC-*") if sc.has(path)]
+    if not repos:
+        pytest.skip("no repository with screenshots is checked out next to this one")
     for repo in repos:
         assert sc.run_in_ci(repo) == [], repo.name
-    if repos:
-        found, _missing = rs.differences(rs.load(), base)
-        assert not [line for line in found if "Screenshots" in line or "screenshots" in line]
+    found, _missing = rs.differences(rs.load(), base)
+    assert not [line for line in found if "Screenshots" in line or "screenshots" in line]

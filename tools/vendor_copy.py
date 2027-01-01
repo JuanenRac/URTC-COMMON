@@ -187,7 +187,10 @@ def sync(source: Path, target: Path, sets: list[str], only: list[str] | None, re
         (target / name).write_bytes(data)
         files[name] = {"from": relative, "sha256": digest(data)}
         print(f"copied {relative} -> {name}")
-    lock = {"format": 1, "urtc_common_version": common_version(source), "files": dict(sorted(files.items()))}
+    # a partial sync does not make the files it left behind new: the lock keeps the older version until they are all current
+    behind = any(not (source / entry["from"]).is_file() or digest(normalized((source / entry["from"]).read_bytes())) != entry["sha256"] for entry in files.values())
+    version = previous.get("urtc_common_version") if behind else common_version(source)
+    lock = {"format": 1, "urtc_common_version": version, "files": dict(sorted(files.items()))}
     (target / LOCK_NAME).write_bytes((json.dumps(lock, indent=2) + "\n").encode("utf-8"))
     print(f"wrote {LOCK_NAME} (urtc-common {lock['urtc_common_version']}, {len(files)} files)")
     return 0

@@ -74,6 +74,10 @@ With one key the table is 56 bytes and with two it is 100. A reader refuses: a w
 * The metadata is an **append-only log with a generation number**: each record has magic, schema, type, length, generation, payload (policy, floor, rotation start and window, the installed image's header, digest and record, copy state) and a CRC-32, padded to the programming unit of the chip. The valid record with the highest generation wins; a record cut short by a power failure fails its CRC and the previous one stays. The page is erased only when full. Where a second erase unit is free, the state alternates between two units instead.
 * This is a staged slot with an atomic commit, **not** an executable A/B: the application is linked for one address. A third slot for a known-good image does not fit in the flash; a known-good image and signed deltas live on the host side, and the board always receives a complete image with its record.
 
+### 3.6 What replaces the boot-time HMAC
+
+Once the signature is verified at install time, the check at every boot only has to catch corruption of the flash: a SHA-256 of the installed application stored in the metadata, with no key. Protecting the boot pages against being rewritten through the debug port is a chip setting (read and write protection) that has to be reviewed on a board.
+
 ### 3.7 The expansion slave: the master verifies, the slave confirms
 
 The measured slave bootloader (13676 of 18432 bytes) cannot hold the verifier, which needs about 7 KB more. The application of the slave is **not** moved: every tool that knows its start address keeps working. Instead:
@@ -81,16 +85,13 @@ The measured slave bootloader (13676 of 18432 bytes) cannot hold the verifier, w
 * The **master** verifies the same 76-byte record for the slave image, under the keys of the trust table of **its own** bootloader (read from flash at the fixed offset), over the header of the slave image (the slave's hardware id inside) and the SHA-256 of the bytes it relays. The record travels on `0x21A` `SLAVE_RECORD_CHUNK`: eleven frames of an index and seven bytes, as `0x7EC` does for the main board.
 * The **slave** checks size, hardware id, CRC-32, the SHA-256 of what it received against the digest it was sent (the `0x212` frames now carry a SHA-256, not an HMAC), and the version rule. It then waits in status `0x08` (AWAIT_CONFIRM) for `REG_CONFIRM` (`0x0A`): 32 bytes, the SHA-256 of an 80-byte message (`"URTC-SLV-CONF-V2"`, the 16-byte nonce the slave published in `REG_CHALLENGE` `0x09`, the image SHA-256, hardware id, version major, version minor field, size and the 4-byte signed counter of the record). Before that the master reads the rollback floor of the slave from `REG_COUNTER_FLOOR` (`0x0B`, 4 bytes) and refuses a record below it, and it writes the counter of the verified record to `REG_RECORD_COUNTER` (`0x0C`, 4 bytes) before it relays END. The reference is `slave_confirm_message` in `src/urtc_common/image_sig.py`, held to a vector that the firmware test repeats. It rebuilds the message from its own values, reads its backup slot again and compares. No confirmation in ten seconds, a wrong tag or an altered image: status VERIFY_FAIL with reason `0x06` NOT_CONFIRMED (or `0x03` when the digest no longer matches), main slot untouched. It fails closed.
 * **Honest limits.** The tag is a hash, not a MAC: there is no secret to share and none is put back in the image. The slave trusts the master through the link bus, so a device on that bus can compute the tag. The nonce is a freshness value (the chip has no random source), not a secret. The slave keeps its own rollback floor in an append-only metadata log (it moves in the record that marks the copy pending) and enforces it; the limits (a page recycled at a power cut, the debug port, a signer that re-uses a counter) are in `docs/SLAVE_BOOT_CONFIRMATION.md` of the firmware repository. The check at boot is a keyless SHA-256. The details and the host tests are in the firmware repository (`docs/SLAVE_BOOT_CONFIRMATION.md`).
-### 3.6 What replaces the boot-time HMAC
-
-Once the signature is verified at install time, the check at every boot only has to catch corruption of the flash: a SHA-256 of the installed application stored in the metadata, with no key. Protecting the boot pages against being rewritten through the debug port is a chip setting (read and write protection) that has to be reviewed on a board.
 
 ## 4. Cost
 
-Nothing here has been measured on a board or built for one, so there are no new figures.
+The verifier is built into the main bootloader; its time and stack have not been measured on a board.
 
 * **Known from files already in the repository:** the main bootloader image is 18132 bytes in a 30 KB region; the slave bootloader is 13100 bytes in an 18 KB region. Those are the sizes of the published binaries, which may predate the sources.
-* **Not known:** the size of the verifier, its stack and its time. `BOOTLOADER_AUTH.md` estimates 5 to 8 KB; `FIRMWARE_SIGNING.TXT` estimates 10 to 16 KB. Both are unmeasured and they disagree. The slave bootloader does not hold the verifier (measured: 13676 of 18432 bytes, about 7 KB short): the master verifies for it and the slave confirms (section 3.7); its application stays where it is.
+* **Not known:** the stack and the time of the verifier on a board. `BOOTLOADER_AUTH.md` estimates 5 to 8 KB; `FIRMWARE_SIGNING.TXT` estimates 10 to 16 KB. Both are unmeasured and they disagree. The slave bootloader does not hold the verifier (measured: 13676 of 18432 bytes, about 7 KB short): the master verifies for it and the slave confirms (section 3.7); its application stays where it is.
 * **Library:** the verifier is written for this repository (GPL-3.0-or-later) on the compact TweetNaCl design (public domain): the smallest and slowest option. Monocypher (BSD-2-Clause or CC0) and ed25519-donna (public domain or MIT) are larger and faster and are compatible with the licence. The decision is taken after measuring.
 * **How to measure without compiling on a workstation:** a read-only job of the build service compiles the verifier alone for Cortex-M4 (`-Os`, `-ffunction-sections`, `-fstack-usage`) and prints `arm-none-eabi-size -A` and the stack file; links each bootloader with and without the table and verifier and prints the headroom against the region of the linker script (failing under a configured threshold); and may give an order of magnitude of the time with an emulator's instruction counter. The reliable time is the cycle counter on a board.
 
@@ -128,6 +129,8 @@ These are not decided and nothing here depends on them: how the confirmation cou
 
 ## 9. Plan
 
+Steps 1 to 4 and 6 to 8 are done and tested on a computer. What is left needs a board or a decision: the signed retirement command and the sunset counter of step 5, the size report of step 9 if it is still wanted, and steps 10 and 11 as far as they have not been done by a release.
+
 1. The public key file, the trust-table generator and the test that reads the table back from a binary.
 2. Shared vectors for the table, the metadata records and the counter; the Python and C references.
 3. The metadata log in portable C with a power-cut test over every write.
@@ -140,4 +143,4 @@ These are not decided and nothing here depends on them: how the confirmation cou
 10. Bench: time, stack, power cuts, the first flashing, rotation.
 11. First official release built by the service and signed locally.
 
-Steps 1 to 5, 7 and 8 need no board. Steps 6 (final decision), 10 and 11 do.
+The list is the order the work was planned in.

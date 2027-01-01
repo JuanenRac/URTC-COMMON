@@ -244,6 +244,13 @@ def main(argv: list[str] | None = None) -> int:
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     current = json.loads(VECTORS.read_text(encoding="utf-8")) if VECTORS.is_file() else None
     text = render(spec, current)
+    # the hand-written sections are not made from anything: the package itself has to reproduce them
+    sys.path.insert(0, str(ROOT / "src"))
+    from urtc_common import conformance
+    wrong = conformance.check_all(json.loads(text))
+    if wrong:
+        print("CONFORMANCE=FAIL " + "; ".join(wrong[:5]), file=sys.stderr)
+        return 1
     existing = VECTORS.read_bytes().decode("utf-8") if VECTORS.is_file() else None
     if args.check:
         if existing != text:

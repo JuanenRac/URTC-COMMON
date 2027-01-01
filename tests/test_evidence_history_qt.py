@@ -7,6 +7,7 @@
 parts are skipped where PySide6 is not installed)."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import re
@@ -88,10 +89,12 @@ def test_every_outcome_and_kind_of_a_record_has_a_text():
 
 
 # -- the Qt object ---------------------------------------------------------------------------------------------------
-pyside = pytest.importorskip("PySide6", reason="PySide6 is not installed here")
-from urtc_common.evidence_history_qt import ROW_LIMIT, EvidenceHistoryModel  # noqa: E402
+needs_qt = pytest.mark.skipif(importlib.util.find_spec("PySide6") is None, reason="PySide6 is not installed here")
+if importlib.util.find_spec("PySide6") is not None:
+    from urtc_common.evidence_history_qt import ROW_LIMIT, EvidenceHistoryModel  # noqa: E402
 
 
+@needs_qt
 def test_the_window_lists_the_records_newest_first_with_what_failed_its_check(tmp_path):
     folder = make_folder(tmp_path)
     model = EvidenceHistoryModel(lambda: folder)
@@ -105,6 +108,7 @@ def test_the_window_lists_the_records_newest_first_with_what_failed_its_check(tm
     assert alpha["valid"] and alpha["kindText"] == "Flash" and alpha["outcomeText"] == "Passed" and alpha["tool"] == "URTC-FLASHER 0.4.2" and alpha["version"] == "0.3.9 -> 0.4.1"
 
 
+@needs_qt
 def test_the_filters_work_on_what_was_read_and_say_when_nothing_matches(tmp_path):
     folder = make_folder(tmp_path)
     model = EvidenceHistoryModel(lambda: folder, lambda: "english")
@@ -122,6 +126,7 @@ def test_the_filters_work_on_what_was_read_and_say_when_nothing_matches(tmp_path
     assert len(model.rows) == 4
 
 
+@needs_qt
 def test_the_window_says_why_the_list_is_empty(tmp_path):
     assert EvidenceHistoryModel(lambda: None).emptyText.startswith("There is no folder of records yet")
     missing = tmp_path / "nothing"
@@ -132,6 +137,7 @@ def test_the_window_says_why_the_list_is_empty(tmp_path):
     assert model.emptyText == "Não há registos nesta pasta." and model.rows == [] and model.summaryText == ""
 
 
+@needs_qt
 def test_the_window_reads_again_when_asked_and_follows_the_language(tmp_path):
     folder = make_folder(tmp_path)
     language = ["english"]
@@ -150,6 +156,7 @@ def test_the_window_reads_again_when_asked_and_follows_the_language(tmp_path):
     assert model.rows[0]["checkText"] == "Gültig"
 
 
+@needs_qt
 def test_the_window_shows_a_bounded_number_of_rows_and_changes_nothing_on_disk(tmp_path):
     folder = tmp_path / "many"
     folder.mkdir()
@@ -162,6 +169,7 @@ def test_the_window_shows_a_bounded_number_of_rows_and_changes_nothing_on_disk(t
     assert {p.name: p.read_bytes() for p in folder.iterdir()} == before
 
 
+@needs_qt
 def test_an_unknown_kind_or_outcome_in_a_record_is_shown_as_it_is(tmp_path):
     folder = tmp_path / "odd"
     folder.mkdir()
@@ -218,6 +226,7 @@ ApplicationWindow {
 """
 
 
+@needs_qt
 def test_the_dialog_loads_and_opens_without_qml_errors(tmp_path):
     target = tmp_path / "qml"
     target.mkdir()
@@ -236,6 +245,7 @@ def test_the_dialog_loads_and_opens_without_qml_errors(tmp_path):
     assert result["opened"] and result["rows"] == 2 and result["title"] == "操作历史"
 
 
+@needs_qt
 def test_the_report_button_writes_the_report_files_with_every_record_and_does_not_touch_the_records(tmp_path):
     folder = make_folder(tmp_path)
     before = {p.name: p.read_bytes() for p in folder.glob("*.json")}
@@ -253,6 +263,7 @@ def test_the_report_button_writes_the_report_files_with_every_record_and_does_no
     assert missing.reportStatus.startswith("The report could not be written")
 
 
+@needs_qt
 def test_the_window_counts_and_lists_the_other_records_apart_and_never_calls_them_not_valid(tmp_path):
     folder = make_folder(tmp_path)
     (folder / "urtc_update_report_x.json").write_text(json.dumps({
@@ -272,6 +283,7 @@ def test_the_window_counts_and_lists_the_other_records_apart_and_never_calls_the
     assert model.rows == [] and model.othersCount == 2
 
 
+@needs_qt
 def test_a_folder_with_only_other_records_says_so_in_the_window(tmp_path):
     folder = tmp_path / "only"
     folder.mkdir()

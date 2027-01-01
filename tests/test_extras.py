@@ -18,6 +18,7 @@ import pytest
 
 from urtc_common import blackbox as bb
 from urtc_common import fuzz, rack_sim as rk, tools_catalog
+from conftest import workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -100,7 +101,7 @@ def test_blackbox_wrap_puts_the_oldest_sample_first():
 
 
 def test_blackbox_sizes_match_the_firmware_header():
-    header = (ROOT.parent / "URTC" / "src" / "F303-master" / "firmware_common.h")
+    header = (workspace() / "URTC" / "src" / "F303-master" / "firmware_common.h")
     if not header.is_file():
         pytest.skip("URTC is not next to this repository")
     text = header.read_text(encoding="utf-8", errors="replace")

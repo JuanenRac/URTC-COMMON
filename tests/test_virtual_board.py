@@ -253,7 +253,8 @@ def test_the_slcan_transport_runs_a_bootloader_session_over_tcp():
     assert board.mode == BOOTLOADER
 
 
-def test_two_clients_share_one_board_like_two_programs_on_one_bus():
+def test_two_clients_share_one_board_and_each_answer_goes_to_the_one_that_asked():
+    # unlike a real bus, where both programs would see the answer; the telemetry of time passing does go to both
     with VirtualBoardServer(VirtualBoard()) as server:
         first = transports.SLCAN(server.url, serial_module=SERIAL_MODULE, settle_seconds=0)
         second = transports.SLCAN(server.url, serial_module=SERIAL_MODULE, settle_seconds=0)
@@ -265,6 +266,13 @@ def test_two_clients_share_one_board_like_two_programs_on_one_bus():
         finally:
             first.close()
             second.close()
+
+
+def test_a_program_that_cannot_be_started_is_said_and_the_client_is_not_left_waiting(capsys):
+    with VirtualBoardServer(VirtualBoard(), command=["urtc-no-such-program-here"]) as server:
+        with socket.create_connection((server.host, server.port), timeout=5) as client:
+            assert client.recv(10) == b""
+    assert "could not be started" in capsys.readouterr().err
 
 
 def test_the_server_listens_on_loopback_by_default():

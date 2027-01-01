@@ -6,6 +6,7 @@
 """The quick guide inside the programs: the same sections in the eight languages, and what it says matches what the programs do."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import subprocess
@@ -78,12 +79,13 @@ def test_the_updater_guide_covers_the_list_the_install_the_way_back_the_packages
         assert update_strings.STRINGS[language]["UPD_BTN_DOWNLOAD"].lower() in text.lower() or language in {"chinese", "japanese"}, language
 
 
-pytest.importorskip("PySide6")
-from PySide6.QtCore import QCoreApplication  # noqa: E402
+needs_qt = pytest.mark.skipif(importlib.util.find_spec("PySide6") is None, reason="PySide6 is not installed here")
+if importlib.util.find_spec("PySide6") is not None:
+    from PySide6.QtCore import QCoreApplication  # noqa: E402
+    from urtc_common import help_qt  # noqa: E402
 
-from urtc_common import help_qt  # noqa: E402
 
-
+@needs_qt
 def test_the_model_gives_the_title_the_close_button_and_the_sections_in_the_language():
     QCoreApplication.instance() or QCoreApplication([])
     language = ["spanish"]
@@ -137,6 +139,7 @@ ApplicationWindow {
 """
 
 
+@needs_qt
 def test_the_help_dialog_loads_and_opens_without_qml_errors(tmp_path):
     folder = tmp_path / "qml"
     folder.mkdir()
@@ -153,6 +156,7 @@ def test_the_help_dialog_loads_and_opens_without_qml_errors(tmp_path):
     assert result["opened"]
 
 
+@needs_qt
 def test_the_flasher_and_tester_guides_tell_about_several_heads_in_the_words_of_the_window():
     from urtc_common import node_picker_strings as picker_strings
 

@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from conftest import workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("i18n_generate", ROOT / "tools" / "i18n_generate.py")
@@ -44,9 +45,9 @@ def test_every_catalog_is_complete_and_valid(program):
 
 @pytest.mark.parametrize("program", sorted(gen.PROGRAMS))
 def test_the_programs_next_to_this_repository_ship_what_the_catalog_generates(program):
-    if not (ROOT.parent / program).is_dir():
+    if not (workspace() / program).is_dir():
         pytest.skip(f"{program} is not next to this repository")
-    assert gen.check_program(program, ROOT.parent) == []
+    assert gen.check_program(program, workspace()) == []
 
 
 def test_the_catalog_files_are_written_in_the_stable_form():

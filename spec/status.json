@@ -5,9 +5,9 @@
       "repo": "URTC",
       "title": "Tool head firmware",
       "maturity": "functional",
-      "evidence": "simulator",
+      "evidence": "bench",
       "pending": [
-        "no populated board exists yet, so it has never run on a real board; its receive path and the bootloader of the master run on a PC against virtual boards"
+        "a populated board has been run on the bench; of the heads that can burn only the soldering iron was tried, and no record says which version ran; its receive path and the bootloader of the master run on a PC against virtual boards"
       ]
     },
     {
@@ -43,7 +43,7 @@
       "maturity": "functional",
       "evidence": "bench",
       "pending": [
-        "the changes made since that trial and the panels it did not cover have not been used on a board"
+        "tool control and firmware update were tried with a real board; the changes made since that trial and the panels it did not cover have not been used on a board"
       ]
     },
     {

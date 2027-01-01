@@ -12,9 +12,10 @@ from pathlib import Path
 
 import i18n_glossary as g
 import pytest
+from conftest import workspace
 
 ROOT = Path(__file__).resolve().parents[1]
-SIBLINGS = ROOT.parent
+SIBLINGS = workspace()
 
 
 def test_the_glossary_file_is_well_formed_and_covers_the_four_programs():

@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 import readme_sections as rs
+from conftest import workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -165,7 +166,7 @@ def test_the_command_line_lists_the_sections(capsys):
 
 
 def test_the_readme_files_of_the_repositories_next_to_this_one_carry_the_sections():
-    base = ROOT.parent
+    base = workspace()
     spec = rs.load()
     if not any((base / repo).is_dir() for repo in rs.repos_of(spec)):
         pytest.skip("the repositories are not next to this one")
@@ -176,7 +177,7 @@ def test_the_readme_files_of_the_repositories_next_to_this_one_carry_the_section
 def test_the_repositories_next_to_this_one_carry_the_current_sections():
     """Where the family is checked out side by side, no README is behind the specification (skipped in a lone checkout)."""
     spec = rs.load()
-    if not all((rs.ROOT.parent / repo).is_dir() for repo in rs.repos_of(spec)):
+    if not all((workspace() / repo).is_dir() for repo in rs.repos_of(spec)):
         pytest.skip("the other repositories are not next to this one")
-    found, _missing = rs.differences(spec, rs.ROOT.parent)
+    found, _missing = rs.differences(spec, workspace())
     assert found == []

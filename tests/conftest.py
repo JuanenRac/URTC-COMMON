@@ -39,9 +39,11 @@ def sibling():
     """sibling('URTC-FLASHER/flasher_config.py') -> the path, or a skip when that checkout is not next to this one."""
 
     def find(relative: str) -> Path:
+        repo = relative.split("/")[0]
         path = workspace() / relative
-        if not path.exists():
-            pytest.skip(f"{relative.split('/')[0]} is not checked out next to this repository")
+        if not (workspace() / repo).is_dir():
+            pytest.skip(f"{repo} is not checked out next to this repository")
+        assert path.exists(), f"{relative} is not there although {repo} is: the file moved or was renamed, and the comparison with it must follow"
         return path
 
     return find

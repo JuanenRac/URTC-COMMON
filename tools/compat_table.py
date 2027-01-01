@@ -118,6 +118,18 @@ def set_version(doc: dict, assignment: str) -> dict:
     raise ValueError(f"{repo} is not listed in spec/versions.json")
 
 
+def keep_missing_rows(fresh: dict, current: Path, order: list[str]) -> dict:
+    """``fresh`` plus the rows of ``current`` whose repository was not found: a partial checkout never drops a project from the table."""
+    if not current.is_file():
+        return fresh
+    found = {p["repo"] for p in fresh["projects"]}
+    kept = [p for p in json.loads(current.read_text(encoding="utf-8"))["projects"] if p["repo"] in order and p["repo"] not in found]
+    for project in kept:
+        print(f"WARNING {project['repo']} is not beside this repository: its row of spec/versions.json is kept as it was", file=sys.stderr)
+    fresh["projects"] = sorted(fresh["projects"] + kept, key=lambda p: order.index(p["repo"]))
+    return fresh
+
+
 def render(doc: dict) -> str:
     lines = [f"<!-- {BANNER} -->", "", "## Compatibility", "",
              f"Protocol version **{doc['protocol_version']}** (identifiers, layouts and magic payloads of `spec/can_protocol.json`).", "",
@@ -145,7 +157,7 @@ def stale_copies(doc: dict, base: Path) -> list[str]:
         if repo == "URTC-COMMON":
             continue
         for lock in sorted((base / repo).rglob("urtc_common.lock.json")):
-            if any(part in {"node_modules", ".venv", "build", "dist"} for part in lock.parts):
+            if any(part in {"node_modules", ".venv", "build", "dist"} for part in lock.relative_to(base / repo).parts):
                 continue
             try:
                 files = json.loads(lock.read_text(encoding="utf-8")).get("files", {})
@@ -196,7 +208,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--set", dest="rows", action="append", default=[], metavar="REPO=VERSION", help="write the row of a project before its version is raised")
     args = parser.parse_args(argv)
     if args.refresh:
-        doc = refresh(ROOT.parent)
+        doc = keep_missing_rows(refresh(ROOT.parent), VERSIONS, [row[0] for row in REPOS])
         VERSIONS.write_bytes((json.dumps(doc, indent=2) + "\n").encode("utf-8"))
         print("wrote spec/versions.json")
     doc = load()

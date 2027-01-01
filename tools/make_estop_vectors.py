@@ -220,7 +220,14 @@ def run_scenario(scenario: dict) -> dict:
     return out
 
 
+def expected_timeouts() -> list[str]:
+    """The hand-written results of the timeout cases that the model does not give: the vectors must never quietly take the model's word."""
+    wrong = [f"config {r}: expected {(ms, status)}, got {ef.resolve_timeout(r)}" for r, ms, status in TIMEOUT_CONFIG_CASES if ef.resolve_timeout(r) != (ms, status)]
+    return wrong + [f"master {(o, m)}: expected {(ms, status)}, got {ef.effective_timeout(o, m)}" for o, m, ms, status in TIMEOUT_MASTER_CASES if ef.effective_timeout(o, m) != (ms, status)]
+
+
 def build() -> dict:
+    assert not expected_timeouts(), expected_timeouts()
     frames = []
     for name, (kind, detail, source, epoch, seq) in FRAMES:
         data = ef.encode(kind, detail, source, epoch, seq)

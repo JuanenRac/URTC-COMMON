@@ -65,7 +65,7 @@ def test_names_are_unique(spec):
 def test_statistics_the_documents_quote(spec):
     assert len(spec["messages"]) == 107
     assert len(spec["tools"]) == 26 and [t["id"] for t in spec["tools"]] == list(range(26))
-    assert sum(len(b["entries"]) for b in spec["registers"].values()) == 27
+    assert sum(len(b["entries"]) for b in spec["registers"].values()) == 28
     assert len(spec["magic_payloads"]) == 5
 
 
@@ -210,13 +210,12 @@ def test_known_gaps_are_recorded_not_papered_over(spec):
     for done in ("0x1A8", "0x1A9"):  # the tester and the web studio read the fault recorder now; the flasher does not
         assert by_id[done]["implemented_by"]["tester"] and by_id[done]["implemented_by"]["web_studio"] and not by_id[done]["implemented_by"]["flasher"]
     assert "documented_in_prose" not in by_id["0x1A8"] and "documented_in_prose" not in by_id["0x1A9"], "the fault recorder frames are described in the prose of the firmware repository"
-    assert any("security gap" in n for n in by_id["0x220"]["notes"])
+    assert any("allow-list" in n for n in by_id["0x220"]["notes"])    # the firmware limits what is relayed
     assert not by_id["0x1AA"]["implemented_by"]["web_studio"] and by_id["0x1AA"]["implemented_by"]["tester"]
 
 
-# The block of the addressing of a bootloader, the signature chunks and the key identifier is designed and tested on the host (portable C in firmware_base/):
-# no bootloader sends or obeys it yet, and the specification does not say it does.
-DESIGNED_FOR_THE_BOOTLOADER = {"0x7EA", "0x7EB"}   # 0x7EC and 0x7ED are defined by the main bootloader since it verifies Ed25519 records
+# The main bootloader sends or obeys the whole block of the addressing, the signature chunks and the key identifier: nothing is left only designed.
+DESIGNED_FOR_THE_BOOTLOADER: set[str] = set()   # 0x7EC and 0x7ED are defined by the main bootloader since it verifies Ed25519 records
 
 
 def test_every_identifier_is_in_the_firmware_except_the_block_designed_for_the_bootloader(spec):

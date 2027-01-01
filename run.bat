@@ -38,4 +38,6 @@ set "VENV_PYTHON=python"
 if exist .venv\Scripts\python.exe set "VENV_PYTHON=%CD%\.venv\Scripts\python.exe"
 
 "%VENV_PYTHON%" -m urtc_common.cli %*
+set "RESULT=%ERRORLEVEL%"
 %KEEP_OPEN%
+exit /b %RESULT%

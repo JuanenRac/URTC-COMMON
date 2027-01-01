@@ -1336,7 +1336,7 @@
     {
       "name": "NOZZLE_SETPOINT_MAX_C",
       "value": 300,
-      "title": "Highest nozzle setpoint the hosts offer (hard ceiling in the firmware: 310)",
+      "title": "Highest nozzle setpoint: above it the firmware sets the setpoint to 0 and latches the thermal critical error",
       "group": "protocol",
       "unit": "C",
       "source": "hosts"
@@ -1673,6 +1673,13 @@
           "length": 2,
           "title": "Last conversion result, signed",
           "can": "0x242"
+        },
+        {
+          "id": 35,
+          "name": "ADS_STATUS",
+          "access": "read",
+          "length": 1,
+          "title": "Whether ADS_READ holds the last conversion asked for: 0xA0 none, 0xA1 valid, 0xA2 pending, 0xA3 error"
         },
         {
           "id": 48,
@@ -3019,7 +3026,7 @@
                 300
               ],
               "unit": "C",
-              "note": "The hosts offer 0 to 300 C; the firmware hard ceiling is 310 C.",
+              "note": "0 to 300 C. A setpoint above 300 is not clipped: the firmware sets it to 0 and latches the thermal critical error.",
               "offset": 0,
               "width": 2
             },
@@ -3074,7 +3081,7 @@
                 300
               ],
               "unit": "C",
-              "note": "The hosts offer 0 to 300 C; the firmware hard ceiling is 310 C.",
+              "note": "0 to 300 C. A setpoint above 300 is not clipped: the firmware sets it to 0 and latches the thermal critical error.",
               "offset": 0,
               "width": 2
             }
@@ -3104,8 +3111,12 @@
         "Only the extruder steps wait for the boot sequence; the nozzle setpoint is accepted during it."
       ],
       "firmware_accepts_dlc": {
-        "min": 2,
-        "max": 8
+        "one_of": [
+          2,
+          6,
+          7,
+          8
+        ]
       },
       "implemented_by": {
         "firmware": true,
@@ -4351,7 +4362,7 @@
         }
       ],
       "notes": [
-        "Implemented by the firmware and not described in the protocol prose; no host implements it. Answered with four frames of 0x1A9."
+        "Implemented by the firmware and not described in the protocol prose; the Web Studio and the tester read it. Answered with four frames of 0x1A9."
       ],
       "firmware_accepts_dlc": {
         "min": 1,
@@ -5392,7 +5403,7 @@
       ],
       "notes": [
         "Works only while the CLEAR_ERROR feature of 0x1AE runs; with it off the command changes nothing and 0x111 says so in its last byte.",
-        "The error is lifted only when the temperature of the tool is known and below CLEAR_ERROR_MAX_TEMP_C and every actuator is at zero (laser, drill, heater set-points, fans, UV, hot-air blower, stepper moves); otherwise it stays and the last byte of 0x111 says why. An error for lack of a valid tool is never lifted, and neither is one that came from the emergency stop frame 0x001 (ESTOP_FOLLOW feature): that one ends with a release on 0x001.",
+        "The error is lifted only when the temperature of the tool is known and below CLEAR_ERROR_MAX_TEMP_C and every actuator is at zero (laser, drill, heater set-points, fans, UV, hot-air blower, stepper moves; the heatsink fan may run); otherwise it stays and the last byte of 0x111 says why. An error for lack of a valid tool is never lifted, and neither is one that came from the emergency stop frame 0x001 (ESTOP_FOLLOW feature): that one ends with a release on 0x001.",
         "Always answered with 0x111, whose error_reason byte tells why the error was latched and whose last byte tells what this command did."
       ],
       "firmware_accepts_dlc": {
@@ -7029,7 +7040,7 @@
         }
       ],
       "notes": [
-        "Implemented by the firmware; no host implements it. Writes an arbitrary application register of the expansion slave, with no magic payload and no allow-list: a security gap to close before any host sends it (see docs/CONTRACTS.md)."
+        "Implemented by the firmware; no host implements it. Writes an application register of the expansion slave, with no magic payload; the firmware relays only the registers and lengths of its allow-list and drops the rest without an answer (see docs/CONTRACTS.md)."
       ],
       "firmware_accepts_dlc": {
         "min": 2,
@@ -8259,7 +8270,7 @@
         "The serial is the 32-bit fold of the 96-bit unique ID, or the programmable serial of the metadata when there is one (it takes priority). 0 and 0xFFFFFFFF are not serials."
       ],
       "implemented_by": {
-        "firmware": false,
+        "firmware": true,
         "flasher": false,
         "tester": false,
         "web_studio": false
@@ -8453,7 +8464,7 @@
         "Answers only what 0x7EA asked; never sent unasked."
       ],
       "implemented_by": {
-        "firmware": false,
+        "firmware": true,
         "flasher": false,
         "tester": false,
         "web_studio": false
@@ -9647,7 +9658,7 @@
   "multinode": {
     "status": "implemented_in_firmware_behind_switch_host_tested_only",
     "title": "Several tool heads on one bus",
-    "about": "A backward-compatible extension that lets several tool heads share one CAN bus. The URTC firmware implements the node side behind a persistent switch that is off by default (0x1AC sets it, 0x1AD reads it, a change acts after the next power-up); with the switch off the board behaves exactly as a single head. The logic is tested on the host; it has not been tried on boards, and no host program uses it yet. The frames of the single-head protocol keep their identifiers and meaning; the extension only uses identifiers that nothing else uses (0x400-0x49F). See docs/MULTINODE.md.",
+    "about": "A backward-compatible extension that lets several tool heads share one CAN bus. The URTC firmware implements the node side behind a persistent switch that is off by default (0x1AC sets it, 0x1AD reads it, a change acts after the next power-up); with the switch off the board behaves exactly as a single head. The logic is tested on the host; it has not been tried on boards. The flasher, the tester and the Web Studio carry the head selector. The frames of the single-head protocol keep their identifiers and meaning; the extension only uses identifiers that nothing else uses (0x400-0x49F). See docs/MULTINODE.md.",
     "node_address": {
       "bits": 5,
       "mask": 31,
@@ -10308,7 +10319,7 @@
           ]
         },
         "notes": [
-          "The rack never sends 255 as the reason; a reason above 8 is a malformed frame."
+          "The rack never sends 255 as the reason; a reason above 9 is a malformed frame."
         ]
       }
     ]

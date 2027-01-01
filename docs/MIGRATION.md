@@ -8,7 +8,7 @@ GPL-3.0-or-later - see LICENSE
 
 # Migration
 
-URTC-FLASHER, URTC-TESTER and URTC-WEB-STUDIO have taken steps 1 and 2 below (the shared vectors, and the identifiers, magic payloads and hardware ids as aliases of the generated module); the firmware (step 3) and the transports (step 4) have not. This page is the order in which each repository adopts it, one step at a time, with every step leaving that repository green and able to stop there.
+URTC-FLASHER, URTC-TESTER and URTC-WEB-STUDIO have taken steps 1 and 2 below (the shared vectors, and the identifiers, magic payloads and hardware ids as aliases of the generated module); the firmware has taken step 3 (it uses the generated identifiers) and URTC-FLASHER and URTC-TESTER have taken step 4 (their transports derive from the shared ones). This page is the order in which each repository adopts it, one step at a time, with every step leaving that repository green and able to stop there.
 
 ## Why a copy and not a dependency
 

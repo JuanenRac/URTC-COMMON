@@ -4,9 +4,9 @@
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 # The CI of this repository sees only this repository. What the firmware, URTC-FLASHER, URTC-TESTER and
-# URTC-WEB-STUDIO really define can only be compared with them side by side, so every night, and when asked,
+# URTC-WEB-STUDIO really define can only be compared with them side by side, so when started by hand (it has no schedule)
 # they are fetched next to this one and tests/test_siblings.py and the vector copies are compared. A failing
-# night opens (or updates) one issue.
+# run opens (or updates) one issue.
 name: URTC nightly comparison
 
 on:

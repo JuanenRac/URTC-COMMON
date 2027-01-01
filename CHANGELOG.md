@@ -4,6 +4,24 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- An empty section of the conformance vectors is a failure, the hand-written vectors and timeout results are compared by the generators' checks, and the virtual board says when its program cannot be started instead of leaving the client waiting.
+
+- The model of the stop follower has an option, off by default, for a master that restarts: `Node(resync_on_new_epoch=True)`.
+
+- `tools/full_check.py` runs the whole suite with the other repositories beside and fails on any skipped test. A repository that is there but lacks a compared file is now a failure, every comparison honours `URTC_WORKSPACE`, two tests that passed without comparing now skip, and the tests of the texts run without PySide6.
+
+- The tool-head firmware is shown in `docs/STATUS.md` as tried on a bench, with what the bench did not cover.
+- A refresh of the version or status table keeps the rows of repositories that are not beside this one; checks no longer skip everything in a clone under a folder called `build` or `dist`; the Linux update package has the same bytes on every build; a partial vendor copy no longer reports old copies as new.
+
+- Specification and documents brought up to the firmware: the nozzle note says what happens above 300 C, the accepted lengths of `0x170` are 2, 6, 7 and 8, the allow-list of `0x220`, the clear-error fan condition, the rack reason limit, the `ADS_STATUS` register, the bootloader frames the firmware obeys, the laser safety line on PB9, the drill speed estimate and the spot-welder and paste-jetting limits; the counts and status sentences of the documents and README files match.
+- New tests pin those statements to the data.
+
+- **Nothing is dropped or swallowed in silence:** the history of records says how many files or lines it did not read and reads the newest; its CSV cannot carry formulas; an identifier with a line break at the end is refused; a release listing cut in half is a network error; an adapter that fails while a head is chosen, watched or released is reported and leaves nothing selected (new text in the eight languages).
+- **Scripts:** `run.bat` returns the result of the program; `bump_version.py` also moves the manifest; the README tool stops waiting for git after 60 s; `urtc_bl_select.h` includes what defines `NULL`; two workflow headers and the contributing guide say what is started by hand.
+- **Web Studio texts:** the two notes about an image without a patch number and the name of Portuguese, in the eight languages (run `tools/i18n_generate.py sync URTC-WEB-STUDIO`).
+
+- **Update:** the first-start mark is written before the new release is made current; a damaged package is reported as corrupt instead of leaving the window installing for ever; a release without a package for the system is no longer shown as up to date; a release already installed next to a program started from its code folder is not offered again (new text in the eight languages); going back is offered only when a lower release is kept.
+
 - **The state of the tool head firmware says what has been tried with a real board:** its row for real hardware in the status table no longer says that it never ran on one.
 
 - **Compatibility table**: the row of the tool head firmware names 0.5.9 and its main firmware 0.5.9.
