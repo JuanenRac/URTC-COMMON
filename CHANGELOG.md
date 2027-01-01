@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The state of the tool head firmware says what has been tried with a real board:** its row for real hardware in the status table no longer says that it never ran on one.
+
 - **Compatibility table**: the row of the tool head firmware names 0.5.9 and its main firmware 0.5.9.
 
 - **Web Studio texts** for a section that cannot be drawn, for an update that did not install or cannot be confirmed, for a transfer in progress and for the write of the optional functions of a board, in the eight languages.
