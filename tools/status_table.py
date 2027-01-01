@@ -45,7 +45,7 @@ EVIDENCE_TEXT = {
 # what no run below the bench can have shown
 NOT_YET_ON_A_BOARD = "A run on a real board"
 PENDING = re.compile(
-    r"\b(never (been )?(run|used|tested|exercised|against)|and never|not yet|has not|have not|still need|needs? a real|need a real|does not exist|do not exist|no populated|only against|exercised only|host-tested only|no bus)\b",
+    r"\b(never (been )?(run|used|tested|exercised|against)|and never|not yet|has not|have not|still need|needs? a real|need a real|does not exist|do not exist|no populated|only against|exercised only|host-tested only|no bus|no record says|was tried)\b",
     re.IGNORECASE,
 )
 _SENTENCE = re.compile(r"(?<=[.;])\s+(?=[A-Z(])")
@@ -85,6 +85,18 @@ def load() -> dict:
     return json.loads(STATUS.read_text(encoding="utf-8"))
 
 
+def keep_missing_rows(fresh: dict, current: Path, order: list[str]) -> dict:
+    """``fresh`` plus the rows of ``current`` whose repository was not found: a partial checkout never drops a project from the table."""
+    if not current.is_file():
+        return fresh
+    found = {p["repo"] for p in fresh["projects"]}
+    kept = [p for p in json.loads(current.read_text(encoding="utf-8"))["projects"] if p["repo"] in order and p["repo"] not in found]
+    for project in kept:
+        print(f"WARNING {project['repo']} is not beside this repository: its row of spec/status.json is kept as it was", file=sys.stderr)
+    fresh["projects"] = sorted(fresh["projects"] + kept, key=lambda p: order.index(p["repo"]))
+    return fresh
+
+
 def render(doc: dict) -> str:
     lines = [f"<!-- {BANNER} -->", "", "## What has run and what is pending", "",
              "| Project | Maturity | What has run | Still pending |", "|---|---|---|---|"]
@@ -121,7 +133,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--markdown", action="store_true")
     args = parser.parse_args(argv)
     if args.refresh:
-        STATUS.write_bytes((json.dumps(refresh(ROOT.parent), indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+        fresh = keep_missing_rows(refresh(ROOT.parent), STATUS, [row[0] for row in REPOS])
+        STATUS.write_bytes((json.dumps(fresh, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
         print("wrote spec/status.json")
     doc = load()
     if args.write or args.refresh:

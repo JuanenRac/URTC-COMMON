@@ -99,7 +99,7 @@ def load_config() -> dict:
 def compile_python_sources() -> None:
     files = [
         path for path in ROOT.rglob("*.py")
-        if not any(part in EXCLUDED_PARTS for part in path.parts)
+        if not any(part in EXCLUDED_PARTS for part in path.relative_to(ROOT).parts)
     ]
     for path in files:
         compile(path.read_text(encoding="utf-8", errors="replace"), str(path), "exec")

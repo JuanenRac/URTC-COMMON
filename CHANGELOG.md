@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- - The tool-head firmware is shown in `docs/STATUS.md` as tried on a bench, with what the bench did not cover.
+- - A refresh of the version or status table keeps the rows of repositories that are not beside this one; checks no longer skip everything in a clone under a folder called `build` or `dist`; the Linux update package has the same bytes on every build; a partial vendor copy no longer reports old copies as new.
+
 - - Specification and documents brought up to the firmware: the nozzle note says what happens above 300 C, the accepted lengths of `0x170` are 2, 6, 7 and 8, the allow-list of `0x220`, the clear-error fan condition, the rack reason limit, the `ADS_STATUS` register, the bootloader frames the firmware obeys, the laser safety line on PB9, the drill speed estimate and the spot-welder and paste-jetting limits; the counts and status sentences of the documents and README files match.
 - - New tests pin those statements to the data.
 
