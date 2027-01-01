@@ -458,7 +458,7 @@
       "short_name": "Drill",
       "kind": "actuator",
       "category": "Shipped (v0.0)",
-      "description": "High-RPM BLDC spindle with closed-loop tachometer feedback, dynamic electric braking, and direction control.",
+      "description": "High-RPM BLDC spindle with tachometer reading, dynamic electric braking and direction control. The speed order is motor power: the RPM figure is an estimate, not regulated.",
       "hero_metric": {
         "label": "SPINDLE SPEED",
         "unit": "RPM"
@@ -811,7 +811,7 @@
       "watchdog_ms": 250,
       "pins_used": [
         "PA8 (PWM laser modulation)",
-        "PB6 (safety interlock output)",
+        "PB9 (safety interlock output)",
         "PB3 (endstop)"
       ],
       "features": [
@@ -1332,7 +1332,7 @@
       "limits": {
         "default": 15,
         "min": 1,
-        "max": 100
+        "max": 2000
       },
       "pins_used": [
         "PA1 (weld pulse output)",
@@ -2049,7 +2049,7 @@
       "limits": {
         "default": 150,
         "min": 10,
-        "max": 500
+        "max": 255
       },
       "pins_used": [
         "Expansion I2C (PWM of the slave chip)"

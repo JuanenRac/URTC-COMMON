@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- - Specification and documents brought up to the firmware: the nozzle note says what happens above 300 C, the accepted lengths of `0x170` are 2, 6, 7 and 8, the allow-list of `0x220`, the clear-error fan condition, the rack reason limit, the `ADS_STATUS` register, the bootloader frames the firmware obeys, the laser safety line on PB9, the drill speed estimate and the spot-welder and paste-jetting limits; the counts and status sentences of the documents and README files match.
+- - New tests pin those statements to the data.
+
 - **Nothing is dropped or swallowed in silence:** the history of records says how many files or lines it did not read and reads the newest; its CSV cannot carry formulas; an identifier with a line break at the end is refused; a release listing cut in half is a network error; an adapter that fails while a head is chosen, watched or released is reported and leaves nothing selected (new text in the eight languages).
 - **Scripts:** `run.bat` returns the result of the program; `bump_version.py` also moves the manifest; the README tool stops waiting for git after 60 s; `urtc_bl_select.h` includes what defines `NULL`; two workflow headers and the contributing guide say what is started by hand.
 - **Web Studio texts:** the two notes about an image without a patch number and the name of Portuguese, in the eight languages (run `tools/i18n_generate.py sync URTC-WEB-STUDIO`).

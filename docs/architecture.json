@@ -2,7 +2,7 @@
   "repo": "URTC-COMMON",
   "ecosystem": "urtc",
   "tagline": "The CAN protocol of the tool head written once as data, with its generators, vectors and shared Python parts.",
-  "description": "URTC-COMMON holds the specification of the CAN protocol (spec/can_protocol.json), generators that write the C header, the TypeScript module and the Python module, conformance vectors, the Python package with the SLCAN codec, the transports, a virtual board and the signed self-update flow, and vendor_copy.py, which puts checked copies into the other repositories. Everything is tested on a computer; nothing has been run against a real board or a CAN adapter.",
+  "description": "URTC-COMMON holds the specification of the CAN protocol (spec/can_protocol.json), generators that write the C header, the TypeScript module and the Python module, conformance vectors, the Python package with the SLCAN codec, the transports, a virtual board and the signed self-update flow, and vendor_copy.py, which puts checked copies into the other repositories. Everything is tested on a computer; the programs that carry this code have been tried on a bench with a real board over USB-CAN.",
   "columns": [
     "WHO USES IT",
     "THIS REPOSITORY",
@@ -221,5 +221,5 @@
     "untested": "has not run on real hardware",
     "external": "another repository or a device"
   },
-  "footer": "No board and no CAN adapter has run any of this yet."
+  "footer": "Tried on a bench only through the programs that carry it."
 }

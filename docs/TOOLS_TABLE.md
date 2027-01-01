@@ -18,7 +18,7 @@
 | 11 (0x0B) | 3D Scanner Contact Probe | telemetry | 0 to 99999 pts (0) | - | none |
 | 12 (0x0C) | SMT Pick & Place Head | motion | -180 to 180 ° (0) | - | none |
 | 13 (0x0D) | Heavy-Duty Electromagnet | actuator | 0 to 100 % (50) | - | none |
-| 14 (0x0E) | Spot Welder Head | actuator | 1 to 100 ms (15) | - | recommended |
+| 14 (0x0E) | Spot Welder Head | actuator | 1 to 2000 ms (15) | - | recommended |
 | 15 (0x0F) | Conformal Coating Airbrush | external | 5 to 60 PSI (25) | - | none |
 | 16 (0x10) | Large Vacuum Suction Array | motion | -95 to 0 kPa (-80) | - | none |
 | 17 (0x11) | Functional Flying-Probe Tester | telemetry | 0 to 36 V (3.3) | - | none |
@@ -27,5 +27,5 @@
 | 20 (0x14) | Pneumatic Press-Fit Inserter | external | 10 to 1000 N (250) | - | none |
 | 21 (0x15) | Wire Stripper & Crimper | motion | 0.5 to 8 mm (4.2) | - | required |
 | 22 (0x16) | PCB Thermal Inspection (MLX90640) | telemetry | 15 to 150 °C (45) | - | required |
-| 23 (0x17) | Solder Paste Jetting Valve | actuator | 10 to 500 Hz (150) | - | required |
+| 23 (0x17) | Solder Paste Jetting Valve | actuator | 10 to 255 Hz (150) | - | required |
 | 24 (0x18) | Ultrasonic Plastic Welder | actuator | 50 to 2000 ms (400) | - | recommended |
