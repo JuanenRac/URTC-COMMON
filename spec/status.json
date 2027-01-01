@@ -14,27 +14,27 @@
       "repo": "URTC-FLASHER",
       "title": "Flasher",
       "maturity": "functional",
-      "evidence": "simulator",
+      "evidence": "bench",
       "pending": [
-        "exercised only against a simulated bootloader, never against a real board"
+        "tried on a bench with a real board over USB-CAN; what changed since then has not been run on a board and is exercised against a simulated bootloader"
       ]
     },
     {
       "repo": "URTC-GATEWAY",
       "title": "Gateway in front of the bus",
       "maturity": "scaffolding",
-      "evidence": "simulator",
+      "evidence": "bench",
       "pending": [
-        "It has never been run with a real bus"
+        "It has been tried on a bench with a real board over USB-CAN; what changed since then has not been run on a board"
       ]
     },
     {
       "repo": "URTC-TESTER",
       "title": "Tester",
       "maturity": "functional",
-      "evidence": "simulator",
+      "evidence": "bench",
       "pending": [
-        "exercised only against fake transports and never against a real board"
+        "tried on a bench with a real board over USB-CAN; what changed since then has not been run on a board and is exercised against fake transports only"
       ]
     },
     {

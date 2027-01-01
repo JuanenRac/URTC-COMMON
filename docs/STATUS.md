@@ -5,9 +5,9 @@
 | Project | Maturity | What has run | Still pending |
 |---|---|---|---|
 | Tool head firmware (`URTC`) | functional | Run against a simulated or fake board | no populated board exists yet, so it has never run on a real board; its receive path and the bootloader of the master run on a PC against virtual boards |
-| Flasher (`URTC-FLASHER`) | functional | Run against a simulated or fake board | exercised only against a simulated bootloader, never against a real board |
-| Gateway in front of the bus (`URTC-GATEWAY`) | scaffolding | Run against a simulated or fake board | A run on a real board<br>It has never been run with a real bus |
-| Tester (`URTC-TESTER`) | functional | Run against a simulated or fake board | exercised only against fake transports and never against a real board |
+| Flasher (`URTC-FLASHER`) | functional | Run on a real board on the bench | tried on a bench with a real board over USB-CAN; what changed since then has not been run on a board and is exercised against a simulated bootloader |
+| Gateway in front of the bus (`URTC-GATEWAY`) | scaffolding | Run on a real board on the bench | It has been tried on a bench with a real board over USB-CAN; what changed since then has not been run on a board |
+| Tester (`URTC-TESTER`) | functional | Run on a real board on the bench | tried on a bench with a real board over USB-CAN; what changed since then has not been run on a board and is exercised against fake transports only |
 | Web studio (`URTC-WEB-STUDIO`) | functional | Run on a real board on the bench | the changes made since that trial and the panels it did not cover have not been used on a board |
 | Updater (`URTC-UPDATER`) | established | Run against a simulated or fake board | A run on a real board |
 | Smart rack (`URTC-SMART-RACK`) | functional | Run against a simulated or fake board | A run on a real board<br>It has never been run on a board<br>Real CAN/F-RAM/GPIO I/O needs a real PCB, which does not exist yet |
