@@ -82,8 +82,7 @@ def test_the_updater_guide_covers_the_list_the_install_the_way_back_the_packages
 needs_qt = pytest.mark.skipif(importlib.util.find_spec("PySide6") is None, reason="PySide6 is not installed here")
 if importlib.util.find_spec("PySide6") is not None:
     from PySide6.QtCore import QCoreApplication  # noqa: E402
-
-from urtc_common import help_qt  # noqa: E402
+    from urtc_common import help_qt  # noqa: E402
 
 
 @needs_qt
