@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Update:** the first-start mark is written before the new release is made current; a damaged package is reported as corrupt instead of leaving the window installing for ever; a release without a package for the system is no longer shown as up to date; a release already installed next to a program started from its code folder is not offered again (new text in the eight languages); going back is offered only when a lower release is kept.
+
 - **The state of the tool head firmware says what has been tried with a real board:** its row for real hardware in the status table no longer says that it never ran on one.
 
 - **Compatibility table**: the row of the tool head firmware names 0.5.9 and its main firmware 0.5.9.
