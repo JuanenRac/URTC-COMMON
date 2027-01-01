@@ -51,7 +51,6 @@ def test_the_notes_of_the_specification_say_what_the_firmware_does():
     assert by_id["0x7EA"]["implemented_by"]["firmware"] and by_id["0x7EB"]["implemented_by"]["firmware"]
     assert any("allow-list" in note for note in by_id["0x220"]["notes"])
     assert not any("no host implements it" in note for note in by_id["0x1A8"]["notes"])
-    assert "310" not in json.dumps(by_id["0x170"])
     registers = [entry["name"] for bank in _json("can_protocol.json")["registers"].values() for entry in bank["entries"]]
     assert "ADS_STATUS" in registers
 
@@ -85,3 +84,15 @@ def test_the_hand_written_timeouts_are_compared_and_not_replaced(monkeypatch):
     assert make_estop_vectors.expected_timeouts() == []
     monkeypatch.setattr(make_estop_vectors, "TIMEOUT_MASTER_CASES", [(100, 0, 99, 0)])
     assert make_estop_vectors.expected_timeouts()
+
+
+def test_the_head_takes_the_same_highest_nozzle_temperature_as_the_rack():
+    from urtc_common import rack_sim
+
+    constants = {c["name"]: c["value"] for c in _json("can_protocol.json")["constants"]}
+    tools = {t["name"]: t for t in _json("tools.json")["tools"]}
+    ceiling = rack_sim.MAX_PREHEAT_C[10]
+    assert constants["NOZZLE_SETPOINT_MAX_C"] == ceiling == 310
+    assert tools["PRINTER_3D"]["limits"]["max"] == ceiling
+    ranges = [f["range"] for lay in _by_id()["0x170"]["layouts"] for f in lay["fields"] if f["name"] == "nozzle_setpoint_c"]
+    assert ranges == [[0, ceiling], [0, ceiling]]

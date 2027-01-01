@@ -1335,7 +1335,7 @@
     },
     {
       "name": "NOZZLE_SETPOINT_MAX_C",
-      "value": 300,
+      "value": 310,
       "title": "Highest nozzle setpoint: above it the firmware sets the setpoint to 0 and latches the thermal critical error",
       "group": "protocol",
       "unit": "C",
@@ -3023,10 +3023,10 @@
               "type": "u16",
               "range": [
                 0,
-                300
+                310
               ],
               "unit": "C",
-              "note": "0 to 300 C. A setpoint above 300 is not clipped: the firmware sets it to 0 and latches the thermal critical error.",
+              "note": "0 to 310 C. A setpoint above 310 is not clipped: the firmware sets it to 0 and latches the thermal critical error.",
               "offset": 0,
               "width": 2
             },
@@ -3078,10 +3078,10 @@
               "type": "u16",
               "range": [
                 0,
-                300
+                310
               ],
               "unit": "C",
-              "note": "0 to 300 C. A setpoint above 300 is not clipped: the firmware sets it to 0 and latches the thermal critical error.",
+              "note": "0 to 310 C. A setpoint above 310 is not clipped: the firmware sets it to 0 and latches the thermal critical error.",
               "offset": 0,
               "width": 2
             }
