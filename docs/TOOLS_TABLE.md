@@ -14,7 +14,7 @@
 | 7 (0x07) | NEMA Heavy-Duty Gripper | motion | 0 to 100 % (80) | - | none |
 | 8 (0x08) | AOI Camera Inspection Ring | telemetry | 0 to 100 % (100) | - | none |
 | 9 (0x09) | Engraving Laser Diode (10W) | actuator | 0 to 100 % (0) | 250 ms | none |
-| 10 (0x0A) | 3D Printing Hotend | actuator | 20 to 300 °C (215) | 250 ms | none |
+| 10 (0x0A) | 3D Printing Hotend | actuator | 20 to 310 °C (215) | 250 ms | none |
 | 11 (0x0B) | 3D Scanner Contact Probe | telemetry | 0 to 99999 pts (0) | - | none |
 | 12 (0x0C) | SMT Pick & Place Head | motion | -180 to 180 ° (0) | - | none |
 | 13 (0x0D) | Heavy-Duty Electromagnet | actuator | 0 to 100 % (50) | - | none |
