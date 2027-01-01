@@ -25,6 +25,7 @@
 #ifndef URTC_BL_SELECT_H
 #define URTC_BL_SELECT_H
 
+#include <stddef.h>   /* NULL */
 #include <stdint.h>
 
 #define URTC_BL_ID_CMD            0x7EAu
