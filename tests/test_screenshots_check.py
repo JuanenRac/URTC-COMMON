@@ -12,6 +12,7 @@ from pathlib import Path
 
 import readme_sections as rs
 import screenshots_check as sc
+import pytest
 from conftest import workspace
 
 ROOT = Path(__file__).resolve().parents[1]
