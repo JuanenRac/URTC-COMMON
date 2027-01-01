@@ -96,7 +96,7 @@ def render(doc: dict) -> str:
         cell = "<br>".join(c.replace("|", "\\|") for c in pending) if pending else "-"
         lines.append(f"| {p['title']} (`{p['repo']}`) | {p['maturity']} | {has_run} | {cell} |")
     lines += ["", "\"What has run\" is the `evidence` level of the manifest of each repository and \"Still pending\" is what its own notes say has not been done; "
-              "no board of the family has been populated yet, so nothing here has been run on one.", ""]
+              "a level below bench means that nothing of that row has run on a board.", ""]
     return "\n".join(lines)
 
 
