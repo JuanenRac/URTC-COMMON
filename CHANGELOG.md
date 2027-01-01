@@ -7,6 +7,14 @@ All notable changes to this project are documented here.
 - **Web Studio texts** for a section that cannot be drawn, for an update that did not install or cannot be confirmed, for a transfer in progress and for the write of the optional functions of a board, in the eight languages.
 - **The state of the Web Studio says what has been tried with a real board** (connection and readings, tool control, firmware update): its README section, its row in the status table and the footer of that table, which no longer says that nothing of the family has run on a board.
 
+### Changed
+
+- **The rack model can refuse a target for a tool that is not racked** (`SimulatedRack(refuse_absent_tool=True)`, reason `tool_absent`, what the rack firmware answers); off by default, so the shared scenarios read as before.
+- **The longest pre-heat of the rack model keeps its clock when the link drops and comes back;** only a 0 from the host, another tool or 60 s without heat start a new one.
+- **Two heads of one type without a serial number, each read at its own slot, no longer erase each other** in the rack model.
+- **New texts for the tester and the flasher:** a damaged settings file, reading the functions of the board first, programming files that look wrong and a slave image of unknown version.
+- **The state of the Flasher, the Tester and the Gateway says they were tried on a bench:** their README sections and their rows in the status table.
+
 ## [0.4.0] - Refused adapters, protected updates and clearer refusals
 
 ### Changed
