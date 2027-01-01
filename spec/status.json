@@ -41,9 +41,9 @@
       "repo": "URTC-WEB-STUDIO",
       "title": "Web studio",
       "maturity": "functional",
-      "evidence": "simulator",
+      "evidence": "bench",
       "pending": [
-        "the Web Serial path has never been run against a USB-CAN adapter"
+        "the changes made since that trial and the panels it did not cover have not been used on a board"
       ]
     },
     {

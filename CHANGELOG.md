@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Web Studio texts** for a section that cannot be drawn, for an update that did not install or cannot be confirmed, for a transfer in progress and for the write of the optional functions of a board, in the eight languages.
+- **The state of the Web Studio says what has been tried with a real board** (connection and readings, tool control, firmware update): its README section, its row in the status table and the footer of that table, which no longer says that nothing of the family has run on a board.
+
 ## [0.4.0] - Refused adapters, protected updates and clearer refusals
 
 ### Changed
