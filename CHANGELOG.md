@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+- Web Studio texts: the help of the critical error names Clear error, the flashing steps say the signature was sent (not accepted) and there is a message for a send that failed.
+
 - **The 3D printer nozzle takes up to 310 C, as the tool rack does:** the constant, the range of `0x170` and of the tool, the panels and their label in the eight languages; a head with the earlier firmware still refuses above 300 C. The matching firmware has not run on a board, and the temperature the thermistor of the hot end is rated for has to be checked before printing above 300 C.
 - An empty section of the conformance vectors is a failure, the hand-written vectors and timeout results are compared by the generators' checks, and the virtual board says when its program cannot be started instead of leaving the client waiting.
 
