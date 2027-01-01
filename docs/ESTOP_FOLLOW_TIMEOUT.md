@@ -81,6 +81,13 @@ the silence in milliseconds (16 bits, little endian, 0 or 40 to 500), a sequence
 listens to it takes the lower of the announced value and its own (`effective_timeout`); a frame with another origin, a bad complement or a value outside the limits
 is ignored. The firmware of a head listens to it only when it is built with `URTC_ESTOP_MASTER_ANNOUNCE=1`; the switch is off as shipped.
 
+## A master that restarts
+
+A head remembers the last sequence number of `0x001`. A master that restarts counts from zero, and its heartbeats are taken for repeated ones until it passes the number
+the head remembers, which can take minutes: the head stays stopped (the safe side) and a release does nothing meanwhile. The Python model has an option, off by default,
+`Node(resync_on_new_epoch=True)`: a stop with another epoch than the known one forgets the sequence and the last heartbeat; a release still needs a new heartbeat.
+The firmware of the head does not have the option yet.
+
 ## Not done yet
 
 - As shipped, a head does not shorten its own silence from an announcement heard on the bus: the build switch is off (see above).

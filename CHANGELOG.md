@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- - The model of the stop follower has an option, off by default, for a master that restarts: `Node(resync_on_new_epoch=True)`.
+
 - - `tools/full_check.py` runs the whole suite with the other repositories beside and fails on any skipped test. A repository that is there but lacks a compared file is now a failure, every comparison honours `URTC_WORKSPACE`, two tests that passed without comparing now skip, and the tests of the texts run without PySide6.
 
 - - The tool-head firmware is shown in `docs/STATUS.md` as tried on a bench, with what the bench did not cover.
