@@ -68,3 +68,20 @@ def test_the_readme_files_do_not_deny_the_bench_or_the_bootloader():
     for path in ROOT.glob("README*.md"):
         text = path.read_text(encoding="utf-8")
         assert not [phrase for phrase in stale if phrase in text], path.name
+
+
+def test_a_section_of_vectors_that_is_empty_does_not_pass():
+    from urtc_common import conformance
+
+    vectors = conformance.load()
+    assert conformance.check_all(vectors) == []
+    for section in conformance.CHECKS:
+        assert any(section in problem for problem in conformance.check_all({**vectors, section: []})), section
+
+
+def test_the_hand_written_timeouts_are_compared_and_not_replaced(monkeypatch):
+    import make_estop_vectors
+
+    assert make_estop_vectors.expected_timeouts() == []
+    monkeypatch.setattr(make_estop_vectors, "TIMEOUT_MASTER_CASES", [(100, 0, 99, 0)])
+    assert make_estop_vectors.expected_timeouts()

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- An empty section of the conformance vectors is a failure, the hand-written vectors and timeout results are compared by the generators' checks, and the virtual board says when its program cannot be started instead of leaving the client waiting.
+
 - The model of the stop follower has an option, off by default, for a master that restarts: `Node(resync_on_new_epoch=True)`.
 
 - `tools/full_check.py` runs the whole suite with the other repositories beside and fails on any skipped test. A repository that is there but lacks a compared file is now a failure, every comparison honours `URTC_WORKSPACE`, two tests that passed without comparing now skip, and the tests of the texts run without PySide6.
