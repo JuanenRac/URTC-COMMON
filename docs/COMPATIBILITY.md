@@ -16,6 +16,6 @@ Protocol version **2** (identifiers, layouts and magic payloads of `spec/can_pro
 | Vision tool (`URTC-VISION-TOOL`) | firmware | 0.2.7 | 0.3.8 |
 | Documentation generator (`URTC-DOCS`) | program | 0.2.5 | - |
 | Shared tools (`URTC-DEVTOOLS`) | library | 0.1.2 | - |
-| Shared protocol and code (`URTC-COMMON`) | library | 0.4.0 | 0.4.0 |
+| Shared protocol and code (`URTC-COMMON`) | library | 0.4.1 | 0.4.1 |
 
 Every project listed speaks the protocol version above; "Shared code" is the version of URTC-COMMON that the protocol code of the project is a checked copy of (its other copies, such as texts and dialogs, are refreshed on their own).
