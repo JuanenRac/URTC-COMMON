@@ -87,7 +87,7 @@ def test_an_edited_record_and_a_file_that_is_not_json_are_shown_as_not_valid_wit
     entries = mixed(tmp_path)
     page = evidence_report.to_html(entries)
     assert page.count("NOT VALID") >= 2 * 2 and "fails its check and must not be trusted" in page
-    assert "evidence_sha256 does not match" in page or "digest" in page.lower()
+    assert "evidence_sha256 does not match" in page
     assert "not JSON" in page and "edited-board" in page and "broken.json" in page
     assert "2 " in page
     text = evidence_report.to_text(entries)

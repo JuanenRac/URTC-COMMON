@@ -78,7 +78,7 @@ def test_render_formats():
     assert fs.render(report, "md").startswith("# Fault sweep")
     assert "No scenario broke a rule." in fs.render(report, "md")
     csv_lines = fs.render(report, "csv").splitlines()
-    assert csv_lines[0].split(",")[-5:] == list(fs.INVARIANTS) and len(csv_lines) == 1 + 3   # drop, mute, mixed
+    assert csv_lines[0].split(",")[-len(fs.INVARIANTS):] == list(fs.INVARIANTS) and len(csv_lines) == 1 + 3   # drop, mute, mixed
     doc = json.loads(fs.render(report, "json"))
     assert doc["format"] == "urtc-fault-sweep/1" and doc["evidence"] == "simulator" and doc["violations"] == 0
     with pytest.raises(fs.SweepError):

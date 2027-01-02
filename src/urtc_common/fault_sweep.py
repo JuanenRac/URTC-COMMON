@@ -14,7 +14,8 @@ rules that make a fault only able to take safety, never to give it:
 * ``release_invented``: the head never becomes ready without a release the master really sent, never twice for one release, and never from a
   frame whose bytes are not the ones of that release;
 * ``release_after_busoff``: after a bus-off no release is accepted before a new heartbeat has been delivered;
-* ``release_without_heartbeat``: a release is never accepted when no heartbeat was delivered inside the timeout before it.
+* ``release_without_heartbeat``: a release is never accepted when no heartbeat was delivered inside the timeout before it;
+* ``stop_cleared``: with an older error still latched, the order to clear it (``0x1B2``) never lifts anything while the stop is latched.
 
 The sweep makes no random choice of its own: every scenario comes from ``bus_scenario.generate`` and a seed, so the same arguments give the same
 report. A scenario that breaks a rule is a *retained seed*: the report lists it and ``replay`` runs it again. The timeline and the sweep sizes
@@ -34,10 +35,11 @@ from typing import Any, Callable
 
 from . import bus_scenario as bs
 from . import estop_follow as ef
+from . import protocol, safety_policy
 
 CONFIG_PATH = Path(__file__).with_name("fault_sweep.json")
 ESTOP_CAN_ID = 0x001
-INVARIANTS = ("stop_refused", "silence_not_latched", "release_invented", "release_after_busoff", "release_without_heartbeat")
+INVARIANTS = ("stop_refused", "silence_not_latched", "release_invented", "release_after_busoff", "release_without_heartbeat", "stop_cleared")
 FORMATS = ("md", "csv", "json")
 _DEFAULTS: dict[str, Any] = {
     "step_ms": 5, "duration_ms": 900, "heartbeat_ms": 20, "trip_at_ms": [0, 400], "release_at_ms": [50, 480], "silent_from_ms": 700,
@@ -152,7 +154,8 @@ def _is_stop_class(data: bytes) -> bool:
     return frame is None or frame.kind == ef.KIND_TRIP or (frame.kind == ef.KIND_ALIVE and frame.detail == ef.ALIVE_TRIPPED)
 
 
-def run_scenario(scenario: bs.Scenario, config: dict[str, Any] | None = None, *, node_factory: Callable[..., Any] = ef.Node) -> RunResult:
+def run_scenario(scenario: bs.Scenario, config: dict[str, Any] | None = None, *, node_factory: Callable[..., Any] = ef.Node,
+                 clear_decision: Callable[..., int] = safety_policy.clear_error_decision) -> RunResult:
     """Send the master script through the scenario and check the rules after every step. ``node_factory`` lets a test put a weakened head in place."""
     config = load_config() if config is None else config
     clock = bs.VirtualTime(0.0)
@@ -205,6 +208,10 @@ def run_scenario(scenario: bs.Scenario, config: dict[str, Any] | None = None, *,
                 if last_alive_ms is None or now - last_alive_ms > timeout:
                     violate("release_without_heartbeat", now)
         node.tick(now)
+        # the worst case for the order: the error kept is an older one that can be lifted, the head is cold and everything is off
+        outcome = clear_decision(True, True, protocol.ERROR_REASON_THERMAL, 25, True, stop_latched=node.latched)
+        if node.latched and outcome == protocol.CLEAR_ERROR_CLEARED:
+            violate("stop_cleared", now)
         if not node.latched:
             result.ready_steps += 1
             if last_alive_ms is None or now - last_alive_ms > timeout:

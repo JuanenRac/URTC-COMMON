@@ -61,7 +61,7 @@ def test_the_generated_python_catalog_matches_the_file():
 
 def test_the_heater_limits_agree_with_the_rack_limits():
     for tool_id, ceiling in rk.MAX_PREHEAT_C.items():
-        assert tools_catalog.tool_by_id(tool_id)["maximum"] >= 0
+        assert ceiling <= tools_catalog.tool_by_id(tool_id)["maximum"], f"the rack admits more than tool {tool_id} takes"
         assert ceiling <= rk.RACK_CEILING_C
 
 
