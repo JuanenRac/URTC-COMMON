@@ -6,6 +6,7 @@
 """The implicit index of the four digest chunks (0x212) of the slave relay: a counter that 0x211 zeroes and 0x214 checks."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from urtc_common import protocol
@@ -56,6 +57,15 @@ def test_a_sender_without_digest_behaves_as_before() -> None:
 def test_a_new_start_forgets_the_chunks_of_an_aborted_attempt() -> None:
     assert relay_verdict(["start", "chunk", "chunk", "start", "chunk", "chunk", "chunk", "chunk", "end"]) is None
     assert relay_verdict(["start", "chunk", "chunk", "chunk", "start", "chunk", "end"]) == 7
+
+
+def test_the_relay_of_the_firmware_follows_the_rule_of_the_model(sibling) -> None:
+    source = sibling("URTC/src/F303-master/firmware_can_slavebridge.c").read_text(encoding="utf-8")
+    # a start forgets the chunks, the fourth chunk closes the group, and an end with a count that is not zero names the loss
+    assert re.search(r"digest_chunks_received = 0;\s+digest_chunk_lost = 0;", source)
+    assert re.search(r"if \(digest_chunks_received == 4\) \{[^}]*digest_chunks_received = 0;", source)
+    assert re.search(r"URTC_CAN_ID_SLAVE_END_UPDATE && rxHeader\.DLC == 8 && digest_chunks_received != 0\)[^}]*digest_chunk_lost = 1;", source)
+    assert "reason = URTC_SLAVE_VERIFY_FAIL_REASON_DIGEST_CHUNK_MISSING;" in source
 
 
 def test_the_specification_says_so() -> None:

@@ -22,6 +22,9 @@ FORBIDDEN = {
     "portuguese": re.compile(r"\b(tu|Tu|teu|Teu|tua|Tua|teus|tuas|contigo)\b"),
     "spanish": re.compile(r"\b(usted|Usted|ustedes|Ustedes)\b"),
     "chinese": re.compile("您"),
+    "italian": re.compile(r"\b(Lei|Vostr[oaie])\b"),
+    # plain forms where the rest of the texts use です and ます
+    "japanese": re.compile(r"(だ|である|だった)。"),
 }
 
 
@@ -46,7 +49,7 @@ def test_german_and_french_do_use_the_formal_form_somewhere():
     german = [t["german"] for _n, _k, t in _entries() if "german" in t]
     french = [t["french"] for _n, _k, t in _entries() if "french" in t]
     assert any(re.search(r"\b(Sie|Ihre|Ihr|Ihnen)\b", text) for text in german)
-    assert any(re.search(r"\bvous|votre|vos\b", text) for text in french)
+    assert any(re.search(r"\b(vous|votre|vos)\b", text) for text in french)
 
 
 def test_every_text_of_every_language_is_non_empty_and_has_the_same_placeholders_as_english():

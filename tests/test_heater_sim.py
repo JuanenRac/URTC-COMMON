@@ -86,7 +86,7 @@ def test_board_runs_the_loop_from_the_setpoint_frame():
     for _ in range(300):
         assert board.handle(*protocol.encode_solder_setpoint(280)) == []
         temps += _temps(board.advance(0.1))
-    assert temps and temps == sorted(temps) or temps[-1] > temps[0]
+    assert temps and temps[-1] > temps[0]
     assert abs(temps[-1] - 280) <= 3
 
 

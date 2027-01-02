@@ -55,7 +55,7 @@ def test_random_bytes_never_raise_and_never_pass_for_an_image():
     rng = random.Random(1103)
     for _ in range(300):
         blob = bytes(rng.randrange(256) for _ in range(rng.randrange(0, 900)))
-        assert ih.parse_header(blob)[0] != ih.OK or len(blob) >= ih.HEADER_SIZE
+        assert ih.parse_header(blob)[0] != ih.OK
         assert ih.verify_image(blob)[0] != ih.OK
         assert ih.verify_embedded(blob)[0] != ih.OK
         for policy in ih.POLICIES:

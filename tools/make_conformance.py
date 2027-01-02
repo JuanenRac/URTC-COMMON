@@ -126,6 +126,55 @@ def ref_decode(layout: dict, data: bytes) -> dict | None:
 
 
 # ---------------------------------------------------------------------------
+# two synthetic examples of every layout: one with a different byte in every place (a field moved by one byte cannot pass) and one with
+# every field at its largest value (a reader that stops short of the maximum cannot pass)
+# ---------------------------------------------------------------------------
+def edge_values(layout: dict, enums: dict, largest: bool) -> dict:
+    values: dict = {}
+    position = 0
+    derived = {f["derived_length_of"] for f in layout["fields"] if "derived_length_of" in f}
+    for field in layout["fields"]:
+        name, kind = field["name"], field["type"]
+        if name in derived:    # the count of a variable field: the packer writes it from the data
+            continue
+        if kind == "bytes":
+            size = field.get("length", 7 if field.get("rest") else 1)
+            size = max(0, min(size, 8 - field["offset"]))
+            if "fixed" in field:
+                values[name] = field["fixed"]
+            else:
+                values[name] = "".join(f"{0xFF if largest else (0x11 * (field['offset'] + i + 1)) & 0xFF:02X}" for i in range(size))
+            continue
+        width = field["width"]
+        position = field["offset"]
+        signed = kind.startswith("i")
+        top = (1 << (8 * width - (1 if signed else 0))) - 1
+        low, high = field.get("range", [0, top])
+        if "allowed" in field:
+            value = max(field["allowed"]) if largest else field["allowed"][-1]
+        elif field.get("strict_enum"):
+            defined = [e["value"] for e in enums[field["enum"]]["values"]]
+            value = max(defined) if largest else defined[-1]
+        elif largest:
+            value = high
+        else:
+            value = int.from_bytes(bytes((0x11 * (position + i + 1)) & 0x7F for i in range(width)), "big")
+            if not low <= value <= high:
+                value = low + value % (high - low + 1)
+        values[name] = value
+    return values
+
+
+def edge_examples(layout: dict, enums: dict) -> list[dict]:
+    out = []
+    for name, largest in (("different bytes", False), ("largest values", True)):
+        fields = edge_values(layout, enums, largest)
+        data = ref_encode(layout, fields)
+        if data and dlc_ok(layout["dlc"], len(data)):
+            out.append({"name": name, "fields": fields})
+    return out
+
+
 def hex_id(value: int) -> str:
     return f"0x{value:03X}"
 
@@ -139,7 +188,8 @@ def build(spec: dict) -> dict:
         for layout in message["layouts"]:
             key = layout_key(message, layout)
             frame_id = message["id"]
-            for example in layout.get("examples", []):
+            given = layout.get("examples", [])
+            for example in given + (edge_examples(layout, enums) if given else []):
                 data = ref_encode(layout, example["fields"])
                 if "data" in example and example["data"].upper() != data.hex().upper():
                     raise SystemExit(f"{key}: example {example['name']!r} says {example['data']} but the layout packs {data.hex().upper()}")
