@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The copies of the shared tools of URTC-DEVTOOLS are current: a check that did not run is not a pass (`build-test` ends with 75), a git that never answers no longer hangs the check of the translations, and the manifest facts read the CI workflows better.
+- New texts of the Web Studio in eight languages: a reading that stopped arriving, a cancelled update and the reasons a frame is refused.
 - The conformance vectors carry, for every layout with examples, one case with a different byte in every place and one with every field at its largest value, so a field read one byte off or a reader that stops short of a maximum fails.
 - The fault sweep of the emergency stop also asks, with an older error still latched, for that error to be cleared: nothing may be lifted while the stop is latched (new rule `stop_cleared`).
 - Tests that could pass with broken code check the exact value now: the rack preheat against the tool maximum, the update words of the help in Chinese and Japanese, the register of the Italian, Japanese and French texts, the digest chunk rule against the firmware source and three loose conditions.
