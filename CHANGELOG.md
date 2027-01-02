@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ## [0.4.1] - A 310 C nozzle limit, current shared tools and documents brought up to the firmware
 
+- The compatibility table carries the versions of the repositories of this round and the shared tool lock follows URTC-DEVTOOLS 0.1.3.
+
 - The copies of the shared tools of URTC-DEVTOOLS are current: a check that did not run is not a pass (`build-test` ends with 75), a git that never answers no longer hangs the check of the translations, and the manifest facts read the CI workflows better.
 - New texts of the Web Studio in eight languages: a reading that stopped arriving, a cancelled update and the reasons a frame is refused.
 - The conformance vectors carry, for every layout with examples, one case with a different byte in every place and one with every field at its largest value, so a field read one byte off or a reader that stops short of a maximum fails.
